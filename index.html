@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore three Hush Studio landing pages for a café, a villa and a performance car showroom.">
+<title>Hush Studio | Landing page portfolio</title>
+<link rel="icon" href="hush.svg">
+<style>
+@font-face{font-family:DM;src:url('basic/DMSans_400Regular.ttf');font-display:swap}
+@font-face{font-family:DM;src:url('basic/DMSans_700Bold.ttf');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1560px;padding:0 6vw 40px;background:#fafaf8;color:#161615;font:1rem/1.5 DM,Arial,sans-serif}
+header,footer,article div{display:flex;align-items:center;justify-content:space-between}
+header{padding:25px 0;border-bottom:1px solid #d6d6d1}
+strong{display:flex;align-items:center;font-size:1.45rem;letter-spacing:-.05em;gap:10px}
+header img{width:33px}
+small,span{font-weight:bold;text-transform:uppercase;font-size:.8rem;letter-spacing:.12em}
+h1{font-size:clamp(3rem,6.4vw,6.8rem);letter-spacing:-.076em;line-height:1.06;margin:clamp(40px,7vh,90px) 0 15px}
+em{font-style:normal;color:#ff5622}
+p{margin:0;color:#575754}
+main>p{font-size:clamp(1rem,1.5vw,1.28rem)}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2vw;margin:clamp(30px,5vh,65px) 0}
+a{text-decoration:none;color:inherit;border-radius:15px}
+a:focus-visible{outline:3px solid #b53100;outline-offset:6px}
+figure{margin:0;overflow:hidden;border-radius:16px;aspect-ratio:1.25;background:linear-gradient(175deg,#edeff2,#c4c9cd 62%,#f3f4f5)}
+figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+.cafe img{object-position:87% center}
+.car img{object-fit:contain;filter:drop-shadow(0 10px 6px #1115)}
+article div{margin-top:20px}
+span{color:#ad370e}
+b{font-size:.9rem}
+h2{font-size:clamp(1.6rem,2.4vw,2.5rem);margin:6px 0;letter-spacing:-.06em;line-height:1.15}
+a:hover h2,a:focus-visible h2{color:#ae3509}
+@media(prefers-reduced-motion:no-preference){a:hover img{transform:scale(1.04)}}
+footer{padding-top:24px;border-top:1px solid #d6d6d1;color:#565651;font-size:.92rem}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:36px}figure{aspect-ratio:1.65}small{font-size:.72rem}strong{font-size:1.16rem}article div{margin-top:12px}header img{width:27px}h1{max-width:540px}footer{display:block}}
+</style>
+</head>
+<body>
+<header><strong><img src="hush.svg" alt="">Hush Studio</strong><small>Portfolio</small></header>
+<main>
+<h1>Landing page portfolio<em>.</em></h1>
+<p>Choose a sample to explore the live design.</p>
+<section aria-label="Website samples">
+<a href="./basic/"><article><figure class="cafe"><img src="basic/latte.webp" alt="Iced coffee in the afternoon sun"></figure><div><span>Basic</span><b>₹8,000</b></div><h2>Melt Coffee Club</h2><p>Browse a café menu and draft a WhatsApp message.</p></article></a>
+<a href="./standard/"><article><figure><img src="standard/villa.webp" alt="Poolside view of a villa in Goa"></figure><div><span>Standard</span><b>₹18,000</b></div><h2>Casa Sol</h2><p>Tour a villa in Assagao and try the viewing request form.</p></article></a>
+<a href="./premium/"><article><figure class="car"><img src="premium/spin/f0.webp" alt="Red Ferrari 458 Spider"></figure><div><span>Premium</span><b>₹30,000</b></div><h2>VELOR</h2><p>Rotate the car, change its paint and inspect 12 parts in 3D.</p></article></a>
+</section>
+</main>
+<footer><p>35% advance to start. The remaining 65% is due before handover.</p><p>Clients provide the domain and hosting.</p></footer>
+</body>
+</html>

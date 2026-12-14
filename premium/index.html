@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELOR — Ferrari 458 Spider | Interactive Showroom</title>
+<meta name="description" content="Explore the Ferrari 458 Spider in 360 degrees. Inspect the V8 engine, transmission, brakes and more in Velor’s interactive showroom.">
+<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="spin/f0.webp"><link rel="preload" as="fetch" href="frames.json" crossorigin><link rel="stylesheet" href="site.css">
+</head><body>
+<header><a class="brand" href="./" aria-label="Velor home"><img src="mark.svg" alt="">VELOR</a>
+<nav><button class="selected" data-act="home">Showroom</button><button data-act="all">Parts explorer</button><button data-act="specs">Specifications</button></nav>
+<button data-act="drive" class="primary"><i data-icon="calendar"></i>Book a test drive</button><button class="round mobile" data-act="menu" aria-label="Menu"><i data-icon="menu"></i></button>
+</header>
+<main>
+<section id="studio" aria-label="Interactive showroom">
+<div class="heading"><div><div class="eyebrow"><b></b>Ferrari</div><h1>458 Spider</h1></div>
+<div class="stats"><div><strong>570 <small>CV</small></strong>Max power</div><div><strong>3.4 <small>s</small></strong>0–100 km/h</div><div><strong>320 <small>km/h</small></strong>Top speed</div></div></div>
+<div id="turn" tabindex="0" aria-label="Drag or use left and right keys to rotate the Ferrari 458 Spider">
+<div id="stage">
+<canvas id="shade" width="1400" height="578"></canvas><canvas id="paint" role="img" aria-label="Ferrari 458 Spider in Rosso Corsa"></canvas>
+<div id="pins"></div></div></div>
+<div class="controls">
+<div class="paints"><div id="colours" aria-label="Paint colour"></div><span id="colour" aria-live="polite">Rosso Corsa</span></div>
+<div class="drag"><i data-icon="orbit"></i>Drag to rotate</div>
+<div class="acts"><button class="round tooltip" data-act="pins" aria-label="Hide hotspots" aria-pressed="true"><i data-icon="pin"></i></button><button class="round tooltip" data-act="reset" aria-label="Reset view"><i data-icon="reset"></i></button><button class="round tooltip" data-act="orbit" aria-label="Open 3D view"><i data-icon="expand"></i></button></div>
+</div>
+</section>
+<section class="explore">
+<div class="strip"><h2>Explore parts</h2><button data-act="all"><i data-icon="grid"></i>View all parts</button></div>
+<div id="tray"></div>
+</section>
+<footer><span>VELOR &nbsp; / &nbsp; Concept showroom</span><button data-act="credits">Model credits &amp; sources</button></footer>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"></dialog>
+<script type="module" src="main.js"></script>
+</body></html>
