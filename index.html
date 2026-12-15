@@ -41,13 +41,45 @@ a:hover h2,a:focus-visible h2{color:#ae3509}
 footer{padding-top:24px;border-top:1px solid #d6d6d1;color:#565651;font-size:.92rem}
 @media(min-width:761px) and (max-width:1150px){section{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 3vw}figure{aspect-ratio:1.65}}
 @media(max-width:760px){section{grid-template-columns:1fr;gap:36px}figure{aspect-ratio:1.65}small{font-size:.72rem}strong{font-size:1.16rem}article div{margin-top:12px}header img{width:27px}h1{max-width:540px}footer{display:block}}
+
+.download{display:inline-flex;align-items:center;gap:.55em;padding:10px 16px;border:1px solid #b4b6b1;border-radius:10px;font-weight:700;font-size:.95rem}
+.download:hover{background:#eeefeb}
+h1{margin-top:clamp(32px,5vh,62px)}
+.pick{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:20px 0 0}
+.pick p{font-size:clamp(1rem,1.5vw,1.22rem)}
+fieldset[hidden]{display:none}fieldset{padding:4px;background:#e9eae6;border:0;display:flex;margin:0;border-radius:12px;gap:2px;min-width:0}
+label{cursor:pointer;position:relative}
+label input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%}
+label span{display:block;font-size:.96rem;text-transform:none;color:#343632;letter-spacing:0;white-space:nowrap;padding:10px 15px;border-radius:9px}
+label input:checked+span{background:#1d1f1c;color:white}
+label input:focus-visible+span{outline:3px solid #bd3b12;outline-offset:2px}
+#pricing{font-size:.98rem;margin:12px 0 0;color:#434540}
+#pricing a,footer a{color:#106343;text-decoration:underline;text-underline-offset:.23em;font-weight:bold}
+section{margin:28px 0 44px}
+article b{font-size:1.08rem}
+aside{border-top:1px solid #d6d6d1;padding:32px 0}
+aside h2{margin:0 0 22px}
+.explain{display:grid;gap:3vw;grid-template-columns:repeat(3,minmax(0,1fr))}
+h3{font-size:1.2rem;letter-spacing:-.035em;margin:0 0 8px}
+footer{gap:12px;flex-wrap:wrap;font-size:1rem}
+footer p{margin-bottom:12px}
+@media(max-width:840px){.explain{grid-template-columns:1fr;gap:20px}.pick{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){body{padding:0 5vw 20px}header{padding:18px 0}header strong{gap:6px;font-size:1.1rem}header img{width:24px}.download{padding:9px;font-size:.85rem;gap:5px}.download svg{width:16px}h1{font-size:clamp(2.6rem,11vw,3.1rem)}fieldset{width:100%}label{flex:auto;text-align:center}label span{font-size:clamp(.8rem,3.6vw,.95rem);padding:11px 4px}.pick{gap:14px;margin-top:12px}}
+@media(max-width:345px){.download svg{display:none}}
 </style>
 </head>
 <body>
-<header><strong><img src="hush.svg" alt="">Hush Studio</strong><small>Portfolio</small></header>
+<header><strong><img src="hush.svg" alt="">Hush Studio</strong><a href="./Hush-Studio-Portfolio-Domain-Setup.pdf" class="download" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download PDF</a></header>
 <main>
 <h1>Landing page portfolio<em>.</em></h1>
+<div class="pick">
 <p>Choose a sample to explore the live design.</p>
+<fieldset aria-label="Choose a pricing option" hidden>
+  <label><input type="radio" name="setup" value="0" checked><span>Website only</span></label>
+  <label><input type="radio" name="setup" value="2000"><span>With setup (+₹2,000)</span></label>
+</fieldset>
+</div>
+<p id="pricing" aria-live="polite"><span id="option" style="font:inherit;letter-spacing:normal;text-transform:none;color:inherit">Prices cover the website files. Domain and hosting setup is optional.</span> <a href="#domain">See domain details</a></p>
 <section aria-label="Website samples">
 <article>
   <a href="./basic/"><figure class="cafe"><img src="basic/latte.webp" alt="Iced coffee in the afternoon sun"></figure><div><span>Basic</span><b>₹8,000</b></div><h2>Melt Coffee Club</h2><p>Browse a café menu and draft a WhatsApp message.</p></a>
@@ -78,7 +110,38 @@ footer{padding-top:24px;border-top:1px solid #d6d6d1;color:#565651;font-size:.92
   </a>
 </article>
 </section>
+<aside id="domain" aria-labelledby="details">
+<h2 id="details">Domain and hosting<em>.</em></h2>
+<div class="explain">
+<div><h3>Already have both?</h3><p>Choose website only. We deliver your landing page files and assets for your team to upload to your hosting account.</p></div>
+<div><h3>Need help going live?</h3><p>For a one-time ₹2,000 fee, we help register your domain, set up hosting, upload your site, connect the domain and check HTTPS.</p></div>
+<div><h3>You own your accounts</h3><p>The domain is in your name. You pay providers directly for registration, renewals, paid hosting and any paid third-party services.</p></div>
+</div>
+</aside>
 </main>
-<footer><p>35% advance to start. The remaining 65% is due before handover.</p><p>Clients provide the domain and hosting.</p></footer>
+<footer><p>35% advance to start. The remaining 65% is due before handover.</p><p><a href="https://wa.me/919322079425">WhatsApp +91 93220 79425</a></p></footer>
+<script>
+const options=document.querySelector('fieldset');
+const projects=[...document.querySelectorAll('article')].map(el=>{
+  const price=el.querySelector('b'), contact=el.querySelector('.contact');
+  return {price,contact,base:Number(price.textContent.replace(/[^0-9]/g,'')),url:contact.href};
+});
+function showPrices(){
+  const setup=Number(options.querySelector('input:checked').value);
+  document.getElementById('option').textContent=setup
+    ? 'Prices include setup. You pay separately for domain registration, renewals and paid hosting.'
+    : 'Prices cover the website files. Domain and hosting setup is optional.';
+  projects.forEach(({price,contact,base,url})=>{
+    price.textContent='₹'+(base+setup).toLocaleString('en-IN');
+    const target=new URL(url);
+    if(setup) target.searchParams.set('text',target.searchParams.get('text')+' I also need domain and hosting setup.');
+    contact.href=target.href;
+  });
+}
+options.addEventListener('change',showPrices);
+window.addEventListener('pageshow',showPrices);
+showPrices();
+options.hidden=false;
+</script>
 </body>
 </html>
