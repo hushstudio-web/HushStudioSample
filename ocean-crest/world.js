@@ -12,10 +12,12 @@ stage.classList.toggle('software',!ctx)
 const sun=new T.DirectionalLight(0xffddb1,2),ambient=new T.HemisphereLight(0xfff7ed,0xe7ccac,1.85)
 scene.add(ambient,sun,sun.target)
 if(ctx){renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.028;sun.shadow.bias=-.0002}
+if(ctx){renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;sun.shadow.radius=3;sun.shadow.mapSize.set(innerWidth>1100?4096:2048,innerWidth>1100?4096:2048)}
 let dome
 const sky=new T.CanvasTexture(skyCanvas((w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})));sky.colorSpace=T.SRGBColorSpace
 dome=new T.Mesh(new T.SphereGeometry(370,64,36),new T.MeshBasicMaterial({map:sky,side:T.BackSide}))
 dome.scale.x=-1;scene.add(dome)
+if(ctx){const pmrem=new T.PMREMGenerator(renderer);const envScene=new T.Scene();envScene.add(new T.Mesh(new T.SphereGeometry(10,32,16),new T.MeshBasicMaterial({map:sky,side:T.BackSide})));const env=pmrem.fromScene(envScene,.08);scene.environment=env.texture;scene.environmentIntensity=.65;pmrem.dispose()}
 let lastCamera,s={},building,unit,rot,elev,dist,fov,ww,hh,active=false,queued=false,transition=0,action='',unitKey,markers=[],anchorX,anchorY
 let level=new T.Mesh(new T.BoxGeometry(1,.19,1),new T.MeshBasicMaterial({color:'#ffbd65'}));scene.add(level)
 
@@ -24,8 +26,8 @@ function shadow(){if(ctx)renderer.shadowMap.needsUpdate=true;dirty()}
 function time(v){
 s.time=+v;let n=v/100,night=Math.max(0,(n-.5)*2),inside=s.page==='room',m=s.page==='model'
 sun.color.set('#fffbeb').lerp(new T.Color('#ffbe76'),Math.min(2*n,1)).lerp(new T.Color('#b6ccfe'),night)
-sun.position.set(-55,86-55*n,36);sun.intensity=(inside?1.34:2.12)*(1-night*.86)
-ambient.intensity=(inside?2.05:m?1.41:1.95)*(1-(inside?.49:.8)*night);ambient.color.set('#fff9f0').lerp(new T.Color('#a2b9fc'),night*.78)
+sun.position.set(-55,86-55*n,36);sun.intensity=(inside?1.7:3.0)*(1-night*.88);if(ctx){renderer.toneMappingExposure=1.12+night*.19;scene.environmentIntensity=(inside?.8:.65)*(1-night*.72)}
+ambient.intensity=(inside?1.45:m?.95:1.35)*(1-(inside?.49:.8)*night);ambient.color.set('#fff9f0').lerp(new T.Color('#a2b9fc'),night*.78)
 dome.material.color.set('#ffffff').lerp(new T.Color('#193768'),night);lights(n);shadow()
 }
 function tag(id,title,point){
@@ -46,7 +48,7 @@ if(s.page==='plan')for(let [key,p] of Object.entries(unit.marks))tag(+key,names[
 function resize(){
 ww=stage.clientWidth;hh=stage.clientHeight
 if(!active||!ww||!hh)return
-renderer.setPixelRatio(Math.min(devicePixelRatio,ww<820?1.65:1.5));renderer.setSize(ww,hh,false)
+renderer.setPixelRatio(Math.min(devicePixelRatio,ww<820?1.5:2));renderer.setSize(ww,hh,false)
 const small=ww<=820,ph=document.querySelector('#picker').getBoundingClientRect(),room=s.page==='room'
 anchorX=small||room?ww*.5:(ww+ph.right-60)*.5
 anchorY=room?hh*.5:small?(120+ph.top)*.5:hh*.49
