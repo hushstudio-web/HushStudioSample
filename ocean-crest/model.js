@@ -3,6 +3,12 @@ import {RoundedBoxGeometry} from '../premium/lib/RoundedBoxGeometry.js'
 const pi=Math.PI, tau=pi*2
 let seed=456
 function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function detailTexture(k){
+ const n=512,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');let seed=821;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
+ const im=g.createImageData(n,n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){let q=(y*n+x)*4,grain=rand()*18,vein=Math.sin(x*.07+Math.sin(y*.035)*2.6)+Math.sin(x*.025-y*.022),v=k==='grass'?177+grain*3+12*vein:k==='water'?128+23*Math.sin(x*.092+Math.sin(y*.051)*2)+16*Math.cos(y*.13+x*.035):223+grain+3*vein;im.data[q]=im.data[q+1]=im.data[q+2]=v;im.data[q+3]=255}g.putImageData(im,0,0);
+ if(k==='stone'){g.strokeStyle='#b1a79d55';g.lineWidth=1.2;for(let y=0;y<n;y+=128){g.beginPath();g.moveTo(0,y);g.lineTo(n,y);g.stroke();for(let x=(y%256?128:0);x<n;x+=256){g.beginPath();g.moveTo(x,y);g.lineTo(x,y+128);g.stroke()}}}
+ const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t;
+}
 function surface(k){
 const c=document.createElement('canvas'),n=256,g=c.getContext('2d');c.width=c.height=n
 g.fillStyle='#fff';g.fillRect(0,0,n,n)
@@ -42,9 +48,11 @@ let m=new T.MeshStandardMaterial({roughness:k==='water'?.18:k==='window'?.28:.81
 if(!['base','lamp','metal'].includes(k))m.map=surface(k)
 if(k==='metal'){m.metalness=.72;m.roughness=.29}
 if(k==='window'){m.metalness=.48;m.roughness=.19;m.envMapIntensity=1.1}
-if(k==='water'){m.metalness=.28;m.roughness=.12;m.envMapIntensity=1.25}
+if(k==='water'){m.metalness=.12;m.roughness=.17;m.envMapIntensity=1.4;m.bumpMap=detailTexture('water');m.bumpMap.repeat.set(3,6);m.bumpScale=.065}
+if(k==='grass'){m.map=detailTexture('grass');m.map.colorSpace=T.SRGBColorSpace;m.map.repeat.set(24,18);m.bumpMap=detailTexture('grass');m.bumpMap.repeat.set(24,18);m.bumpScale=.08;m.roughness=.98}
+if(k==='stone'){m.map=detailTexture('stone');m.map.colorSpace=T.SRGBColorSpace;m.bumpMap=detailTexture('stone');m.bumpScale=.035;m.roughness=.72}
 if(['plaster','wood','tile','roof'].includes(k)){m.bumpMap=m.map;m.bumpScale=k==='plaster'?.035:k==='roof'?.045:.018;m.roughness=k==='tile'?.52:k==='wood'?.64:.88}
-if(k==='lamp')m.emissive.set('#ffb14e')
+if(k==='lamp')m.emissive.set('#ffcf91')
 mats[k]=m;return m
 }
 export function lights(t){if(mats.lamp)mats.lamp.emissiveIntensity=.5+2*t;if(mats.window){mats.window.emissive.set('#ff8c38');mats.window.emissiveIntensity=.005+.49*t**3;mats.window.emissiveMap=mats.window.map}}
@@ -74,7 +82,7 @@ seed=23
 const root=new T.Group(),floors=[],roof=new T.Group()
 let {b,c,p,r,plant,add,flush}=builder(root)
 const lawn='#667d40',pave='#d1bfa7',trim='#d39d54',slate='#815538',glass='#c2d5dc'
-b(0,-.56,0,145,1,114,lawn,'plaster')
+b(0,-.56,0,145,1,114,lawn,'grass')
 // Soft landscape descending past the site boundary, with low-rise context.
 b(0,-3.25,0,194,4.45,151,'#586941','plaster')
 for(let i=0;i<54;i++){
@@ -99,6 +107,8 @@ if(x> -30&&x<28)b(60+x*.16,.07,x+22,.12,.03,2.4,white,'base',.16)
 }
 for(let z=-53;z<55;z+=5)b(-61,.063,z,.13,.03,2.4,white)
 b(0,.03,38,112,.22,2.5,stone,'tile')
+// Layered planting beds and bollards, outside the selectable structures.
+for(let x=-46;x<=48;x+=9.4){if(Math.abs(x)<8)continue;b(x,.17,34.5,5.4,.38,1.9,'#a99b87','stone');b(x,.39,34.5,5.1,.08,1.65,'#63543b');for(let j=0;j<6;j++){let dx=(j-2.5)*.78;p(x+dx,.67,34.5,.95,.63,1.15,j%2?'#41643c':'#677b36');for(let k=0;k<3;k++)p(x+dx+(k-1)*.19,.99,34.5+(k%2-.5)*.35,.19,.15,.19,['#d9b597','#c7d6a4','#e6c7ae'][(j+k)%3])}c(x+3,.48,36.1,.15,.96,.15,'#414745','metal');c(x+3,.92,36.1,.18,.12,.18,'#ffe4b1','lamp')}
 for(let x=-54;x<=54;x+=3){
 if(x< -49||Math.abs(x)<5)continue
 b(x,.52,37.5,3,1,.43,ivory);b(x,1.21,37.5,.44,2.4,.44,stone);b(x,2.4,37.5,.61,.16,.61,white)
@@ -241,7 +251,9 @@ for(let i of [-1,1]){b(.5,y+1.5,20+i*12.58,7.53,2.42,.25,stone);b(.5,y+1.5,20+i*
 }
 if(f===7){
 b(.5,y+.09,20,29,.21,25,wood,'wood')
-b(.5,y+.22,20,9.9,.12,24.97,white,'water')
+b(.5,y+.22,20,9.9,.12,24.97,'#cae9e5','water')
+for(let side of [-1,1]){b(.5+side*5.04,y+.28,20,.24,.19,25.2,'#f3e7d4','stone');b(.5,y+.28,20+side*12.6,10.3,.19,.24,'#f3e7d4','stone')}
+for(let k=0;k<5;k++)b(-3.6+k*.36,y+.28+k*.018,8.3,.34,.045,1.4,'#9cb7b6','tile')
 for(let side of [-1,1]){
 let x=.5+side*10.95
 b(x,y+1.49,20,6.2,3,18,glass,'window')
@@ -395,6 +407,8 @@ eye(x-.37,S-.54,-.16,.21)
 }else if(kind==='living'||kind==='lounge'){
 let sofa=R-.64
 b(x,.07,z,A*.78,.04,D*.76,'#d5c7b2','plaster')
+for(let j=0;j<3;j++){let q=z+(j-1)*.55;w.b(L+.10,1.8,q,.035,.68,.42,'#a98759','wood');w.b(L+.125,1.8,q,.025,.60,.34,['#9bafad','#d6c4ac','#b8a899'][j])}
+for(let j of [-1,1]){l.b(x,3.035,z+j*D*.32,A*.68,.035,.035,'#ffe7bb','lamp')}
 r(sofa,.32,z,1.04,.51,3.1,linen);r(sofa+.43,.74,z,.24,.82,3.1,stone)
 for(let j=-1;j<=1;j++){
 r(sofa-.11,.59,z+j*.94,.84,.23,.94,white);r(sofa+.14,.86,z+j*.94,.33,.72,.78,j?sage:oak,'plaster',0,.25)}
