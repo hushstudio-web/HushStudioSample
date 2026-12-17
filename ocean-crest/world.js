@@ -20,6 +20,7 @@ dome=new T.Mesh(new T.SphereGeometry(370,64,36),new T.MeshBasicMaterial({map:sky
 dome.scale.x=-1;scene.add(dome)
 if(ctx){const pmrem=new T.PMREMGenerator(renderer);const envScene=new T.Scene();envScene.add(new T.Mesh(new T.SphereGeometry(10,32,16),new T.MeshBasicMaterial({map:sky,side:T.BackSide})));const env=pmrem.fromScene(envScene,.08);scene.environment=env.texture;scene.environmentIntensity=.65;pmrem.dispose()}
 let lastCamera,s={},building,unit,rot,elev,dist,fov,ww,hh,active=false,queued=false,transition=0,action='',unitKey,markers=[],anchorX,anchorY
+let cinematic=false,filmStart=0,waterMaps=[],lastMotion=0,filmTimer=0;const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let level=new T.Mesh(new T.BoxGeometry(1,.19,1),new T.MeshBasicMaterial({color:'#ffbd65'}));scene.add(level)
 
 function dirty(){if(active&&!queued){queued=true;requestAnimationFrame(draw)}}
@@ -63,7 +64,7 @@ dirty()
 }
 function choose(next){
 s=next;let m=s.page==='model'
-if(m&&!building){building=estate();scene.add(building.root)}
+if(m&&!building){building=estate();scene.add(building.root);building.root.traverse(o=>{if(o.userData.surface==='water'&&o.material?.bumpMap&&!waterMaps.includes(o.material.bumpMap))waterMaps.push(o.material.bumpMap)})}
 if(!m){let k=s.type
 if(unitKey!==k){unitKey=k;if(unit){scene.remove(unit.root);unit.root.traverse(o=>{if(o.isInstancedMesh)o.dispose()})}
 unit=residence(s);scene.add(unit.root)}
@@ -72,7 +73,7 @@ unit.wall.scale.y=s.page==='room'?1:.42;unit.lid.visible=s.page==='room'
 labels();time(s.time);resize()
 }
 function show(next){
-let from=active?s.page:'';active=true;action='';s=next
+let from=active?s.page:'';active=true;action='';s=next;cinematic=false;clearTimeout(filmTimer)
 if(building){for(let g of [...building.floors,building.roof])g.position.y=0}
 lastCamera={rot,elev,dist};choose(s);reset()
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
@@ -101,6 +102,8 @@ function draw(now){
 queued=false;if(!active||!ww)return
 let dt=now-transition,lift=action==='lift'&&dt<850,m=s.page==='model'||lift
 let extra=0
+if(ctx&&m&&!reduced.matches){for(const map of waterMaps)map.offset.set((now*.000035)%1,(now*.000019)%1)}
+if(cinematic&&s.page==='model'&&!reduced.matches){let t=Math.min(1,(now-filmStart)/18000),ease=t*t*(3-2*t);rot=-.92+1.25*ease;elev=.62-.24*Math.sin(Math.PI*t);dist=1.16-.27*Math.sin(Math.PI*t);if(t<1)dirty();else{cinematic=false;document.dispatchEvent(new Event('ocean-film-end'))}}
 if(lift){let k=(dt/850)**2;[...building.floors,building.roof].forEach((obj,i)=>obj.position.y=i>s.floor?k*(52+(i-s.floor)*5):0);extra=-.34*k;shadow()}
 else if(action){let t=(dt-(action==='lift'?850:0))/720;if(t<1){extra=.28*(1-t)**3;dirty()}else action=''}
 if(building)building.root.visible=m
@@ -111,6 +114,7 @@ let d=m?72:13
 Object.assign(sun.shadow.camera,{left:-d,right:d,top:d,bottom:-d,far:220});sun.shadow.camera.updateProjectionMatrix()
 if(lift){const view=[rot,elev,dist];rot=lastCamera.rot;elev=lastCamera.elev;dist=lastCamera.dist;cameraMove(true,extra);[rot,elev,dist]=view}else cameraMove(m,extra)
 renderer.render(scene,camera,lift?{...s,page:'model'}:s,sky.image,rot,elev,fov,!!action||pointers.size>0)
+if(ctx&&m&&!reduced.matches&&!cinematic&&!document.hidden){clearTimeout(filmTimer);filmTimer=setTimeout(dirty,120)}
 let mobile=ww<=820,occupied=[]
 for(let {id,el,point} of markers){
 let q=point.clone().project(camera),x=(1+q.x)*ww/2,y=(1-q.y)*hh/2
@@ -125,7 +129,7 @@ el.hidden=hide;el.style.left=x+'px';el.style.top=y+'px'
 }
 function zoom(k){if(s.page==='room')fov=clamp(fov*k,39,ctx?102:80);else dist=clamp(dist*k,.33,1.8);dirty()}
 let pointers=new Map(),gap=()=>{let a=[...pointers.values()];return a.length===2?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0},moved
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0}
+canvas.onpointerdown=e=>{if(cinematic){cinematic=false;document.dispatchEvent(new Event('ocean-film-end'))}canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0}
 canvas.onpointermove=e=>{
 let a=pointers.get(e.pointerId);if(!a)return
 let dx=e.clientX-a.x,dy=e.clientY-a.y,prev=gap();a.x=e.clientX;a.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy)
@@ -146,5 +150,7 @@ if(point){document.querySelectorAll('#blocks button')[point.z<6&&point.x< -18?0:
 canvas.onpointercancel=e=>pointers.delete(e.pointerId)
 canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY*.001,-.2,.2)))}
 window.addEventListener('resize',resize)
-return {show,choose,time,zoom,reset,resize,rooms:()=>Object.keys(unit.views).map(Number),stop(){active=false;pointers.clear()}}
+function film(){if(s.page!=='model'||reduced.matches)return false;clearTimeout(filmTimer);action='';cinematic=true;filmStart=performance.now();dirty();return true}
+function endFilm(){cinematic=false;dirty()}
+return {show,choose,time,zoom,reset,resize,film,endFilm,rooms:()=>Object.keys(unit.views).map(Number),stop(){active=false;cinematic=false;clearTimeout(filmTimer);pointers.clear()}}
 }
