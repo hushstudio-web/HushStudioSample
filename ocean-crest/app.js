@@ -29,6 +29,7 @@ $('fold').innerHTML=icon(state.fold?'plus':'minus');$('fold').setAttribute('aria
 $('summary').textContent='Block '+state.block+' · '+u.level+' · Unit '+u.unit+' · Type '+u.type
 }
 async function go(page,room=0){
+if(document.body.classList.contains('film'))finishFilm();
 let from=state.page;state.page=page;state.room=room;document.body.dataset.page=page
 if(page!==from)state.fold=matchMedia('(max-width:820px)').matches&&page==='plan'
 all('nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===(page==='room'?'plan':page)))
@@ -64,3 +65,7 @@ document.onkeydown=e=>{if(document.querySelector('dialog[open]')||e.target.match
 go('home')
 
 const guidedSteps=[{page:'model',label:'01 / 03 · Rotate the building and select a block or floor.'},{page:'plan',label:'02 / 03 · Explore the selected residence layout.'},{page:'room',label:'03 / 03 · Look around the interior and explore rooms.'}];let guidedIndex=0;function guidedShow(){let step=guidedSteps[guidedIndex];$('guidedLabel').textContent=step.label;$('guidedNext').textContent=guidedIndex===2?'Finish':'Next';go(step.page)}$('guidedStart').onclick=()=>{guidedIndex=0;$('guided').hidden=false;guidedShow()};$('guidedNext').onclick=()=>{if(guidedIndex===2){$('guided').hidden=true;go('home');return}guidedIndex++;guidedShow()};$('guidedEnd').onclick=()=>{$('guided').hidden=true};
+
+function finishFilm(){document.body.classList.remove('film');$('filmStop').hidden=true;world?.endFilm();world?.resize()}
+$('filmStart').onclick=async()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches){note('Motion is disabled in your device settings. Explore the model manually.');return}if($('filmStart').disabled)return;$('filmStart').disabled=true;try{await go('model');if(state.page!=='model'||!world)return;$('guided').hidden=true;document.body.classList.add('film');$('filmStop').hidden=false;world.resize();if(!world.film())finishFilm()}finally{$('filmStart').disabled=false}};
+$('filmStop').onclick=finishFilm;document.addEventListener('ocean-film-end',finishFilm);document.addEventListener('visibilitychange',()=>{if(document.hidden&&document.body.classList.contains('film'))finishFilm();else if(!document.hidden)world?.resize()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('film'))finishFilm()},{capture:true});
