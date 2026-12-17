@@ -32,7 +32,7 @@ for(let i=0;i<156;i++){let x=rnd()*256,y=rnd()*256;g.strokeStyle='rgba(87,39,5,'
 }
 if(k==='tile'||k==='wood'){g.strokeStyle='#78604b55';for(let i=0;i<n;i+=k==='wood'?16:64)for(let j=-1;j<5;j++)g.strokeRect(k==='wood'?j*128+(i%32)*4:j*64,i,k==='wood'?128:64,k==='wood'?16:64)}
 }
-let map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;return map
+let map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;return map
 }
 const geo={b:new T.BoxGeometry(),c:new T.CylinderGeometry(.5,.5,1,12),p:new T.SphereGeometry(.5,9,7),r:new RoundedBoxGeometry(1,1,1,2,.12),h:new T.CylinderGeometry(.17,.71,1,4,1,false,pi/4)}
 const mats={}
@@ -40,7 +40,10 @@ function mat(k){
 if(mats[k])return mats[k]
 let m=new T.MeshStandardMaterial({roughness:k==='water'?.18:k==='window'?.28:.81})
 if(!['base','lamp','metal'].includes(k))m.map=surface(k)
-if(k==='metal'){m.metalness=.56;m.roughness=.38}
+if(k==='metal'){m.metalness=.72;m.roughness=.29}
+if(k==='window'){m.metalness=.48;m.roughness=.19;m.envMapIntensity=1.1}
+if(k==='water'){m.metalness=.28;m.roughness=.12;m.envMapIntensity=1.25}
+if(['plaster','wood','tile','roof'].includes(k)){m.bumpMap=m.map;m.bumpScale=k==='plaster'?.035:k==='roof'?.045:.018;m.roughness=k==='tile'?.52:k==='wood'?.64:.88}
 if(k==='lamp')m.emissive.set('#ffb14e')
 mats[k]=m;return m
 }
@@ -60,7 +63,7 @@ function flush(){
 for(let {g,k,parts} of Object.values(data)){
 let m=new T.InstancedMesh(geo[g],mat(k),parts.length);m.userData.shape=g;m.userData.surface=k
 parts.forEach(([a,col],i)=>{m.setMatrixAt(i,a);m.setColorAt(i,col)})
-m.castShadow=k!=='lamp'&&k!=='window';m.receiveShadow=true;root.add(m)
+m.castShadow=k!=='lamp'&&k!=='window'&&k!=='water';m.receiveShadow=true;root.add(m)
 }data={}
 }
 return {b,c,p,r,add,flush,plant}
@@ -183,6 +186,8 @@ box(u+side*span/2,1.5,1.69,.45,3,.15,accent)
 box(u+side*span/2,.28,1.7,.53,.14,.26,gold)
 }
 box(u,1.17,1.56,span,.093,.11,iron)
+box(u,2.72,.98,span-.2,.035,.08,'#ffe2a4','lamp')
+for(let j of [-1,1])box(u+j*span*.31,1.44,.17,.055,2.48,.075,iron,'metal')
 box(u,.96,1.56,span,.043,.05,iron)
 if(f===7||f===3)for(let j=0;j<8;j++)box(u+span*(j/8-.44),.04,1.94,.15,.2,.23,white)
 if(f===7)box(u,2.93,1.5,span+1.1,.16,.91,ivory)
