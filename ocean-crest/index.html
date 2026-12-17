@@ -18,7 +18,7 @@
 <nav aria-label="Tour sections"><button data-go="home">Overview</button><button data-go="model">3D model</button><button data-go="plan">Floor plan</button></nav>
 <button class="light book" data-modal="booking"><i data-i="calendar"></i>Viewing demo</button></header>
 <section id="home" aria-label="Overview"><div class="hero"><div class="eyebrow"><i data-i="pin"></i>Dona Paula, Goa</div><h1>Ocean Crest</h1>
-<button class="light primary" data-go="model"><i data-i="cube"></i>Explore in 3D</button></div>
+<p class="heroIntro">A coastal residence concept. Explore the architecture, select a floor and step inside.</p><div class="heroActions"><button class="light primary" data-go="model"><i data-i="cube"></i>Explore in 3D</button><button class="glass tourStart" id="guidedStart">Guided experience</button></div></div>
 <button class="hot homeHot" data-go="plan"><span class="dot"></span><span class="tag">View residences</span></button>
 </section>
 <section id="explore" hidden aria-label="3D explorer">
@@ -38,9 +38,9 @@
 </section>
 <div id="time" class="glass"><div class="clock"><span id="phase">Golden hour</span><span id="hour">6:00 PM</span></div><div class="slider"><button data-light="0" data-i="sun" aria-label="Day"></button><input type="range" min="0" max="100" value="50" id="light" aria-label="Time of day"><button data-light="100" data-i="moon" aria-label="Night"></button></div></div>
 <footer><button data-modal="about" class="about"><i data-i="info"></i>Independent concept by Hush Studio</button><button id="full" data-i="full" aria-label="Enter fullscreen"></button></footer>
-<div id="notice" hidden role="status"></div>
+<div id="guided" class="glass" hidden><span id="guidedLabel" aria-live="polite"></span><button id="guidedNext">Next</button><button id="guidedEnd" aria-label="End guided experience">×</button></div><div id="notice" hidden role="status"></div>
 </main>
 <dialog id="about" class="paper"><button class="close" data-close data-i="x" aria-label="Close"></button><div class="eyebrow">Hush Studio</div><h2>About this study</h2><p>Ocean Crest is an independent 3D design concept by Hush Studio, inspired by coastal homes in Dona Paula, Goa.</p><p>The architecture, interiors, layouts and lighting are illustrative. This is a portfolio demonstration with no developer affiliation or properties for sale.</p><a class="dark" href="../">View portfolio</a></dialog>
 <dialog id="booking" class="paper"><button class="close" data-close data-i="x" aria-label="Close"></button><div class="eyebrow">Viewing request · Demo</div><h2>Plan a visit</h2><p id="summary"></p><form id="visit"><label>Preferred date<input required id="date" type="date"></label><label>Time in Goa<select id="slot"><option>10:00 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>4:00 PM</option></select></label><button class="dark wide">Preview request</button></form><div id="preview" hidden><p id="request"></p><button class="dark wide" id="copy">Copy request</button><button id="edit">Change date or time</button></div><p class="note">This demo prepares a message for you to copy. No appointment is booked and no details are sent.</p></dialog>
-<script type="module" src="app.js"></script>
+<style>.heroIntro{max-width:440px;line-height:1.5;margin:-15px 0 20px;color:#fff;text-shadow:0 2px 8px #000}.heroActions{display:flex;gap:10px;flex-wrap:wrap}.tourStart{border-radius:40px;padding:12px 20px;min-height:46px}#guided{position:absolute;z-index:8;top:105px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;max-width:94%;width:max-content}#guidedNext{background:#fffcf4;color:#192e30;padding:9px 14px;border-radius:20px;white-space:nowrap}#guidedEnd{font-size:1.5rem;min-width:30px}#guidedLabel{font-size:.85rem;max-width:250px} @media(max-width:820px){.heroIntro{font-size:.86rem;margin:0 0 12px;max-width:310px}.heroActions .primary,.tourStart{padding:10px 14px;font-size:.82rem;min-height:44px}#guided{top:100px;padding:8px 12px;gap:8px}#guidedLabel{font-size:.75rem}body[data-page=home] .hero{bottom:25%}} </style><script type="module" src="app.js"></script>
 </body></html>
