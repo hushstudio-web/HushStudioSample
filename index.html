@@ -81,9 +81,9 @@ footer p{margin-bottom:12px}
 .support p{color:#dedfd9}
 .support h3{font-size:1.08rem}
 @media(max-width:760px){.support summary{align-items:flex-start;flex-direction:column;gap:12px}.support .more{justify-content:space-between;width:100%}.support{margin:18px 0}}
-.popclub{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-content:center;gap:0 4vw;border-top:1px solid #d6d6d1;padding-top:clamp(28px,3vw,48px);margin-top:12px}
-.popclub .artlink{grid-row:span 2;align-self:stretch;display:block;position:relative;min-height:230px}
-.popclub .artlink:focus-visible{outline:3px solid #b53100}
+.spotlight{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-content:center;gap:0 4vw;border-top:1px solid #d6d6d1;padding-top:clamp(28px,3vw,48px);margin-top:12px}
+.spotlight .artlink{grid-row:span 2;align-self:stretch;display:block;position:relative;min-height:230px}
+.spotlight .artlink:focus-visible{outline:3px solid #b53100}
 .popclub figure{position:absolute;inset:0;aspect-ratio:auto;background:radial-gradient(ellipse at 49% 45%,#ffca43,#ff7704 62%,#e93a02 110%);isolation:isolate}
 .popclub figure img{position:absolute;object-fit:fill;filter:drop-shadow(0 10px 7px #6412003f);transition:scale .45s}
 .popclub .featured{height:79%;width:auto;aspect-ratio:.435;left:50%;top:50%;transform:translate(-50%,-50%) rotate(12deg);z-index:3}
@@ -91,11 +91,16 @@ footer p{margin-bottom:12px}
 .popclub .wedge{height:41%;width:auto;right:15%;top:5%;transform:rotate(20deg)}
 .popclub .cube{height:21%;width:auto;right:25%;bottom:14%;transform:rotate(14deg)}
 .popclub .leaf{height:20%;width:auto;left:22%;top:10%;transform:rotate(69deg)}
-.popclub .description{align-self:end;max-width:32rem}
-.popclub .description div{margin-top:0}
-.popclub .contact{max-width:32rem;align-self:start}
-@media(prefers-reduced-motion:no-preference){.popclub .artlink:hover img{scale:1.07}}
-@media(max-width:760px){.popclub{display:flex;gap:0;margin:0;border:0;padding:0}.popclub .artlink{min-height:0;aspect-ratio:1.65;flex:auto}.popclub .description,.popclub .contact{width:100%;max-width:none}.popclub .description div{margin-top:12px}}
+.spotlight .description{align-self:end;max-width:32rem}
+.spotlight .description div{margin-top:0}
+.spotlight .contact{max-width:32rem;align-self:start}
+@media(prefers-reduced-motion:no-preference){.spotlight .artlink:hover img{scale:1.07}}
+@media(max-width:760px){.spotlight{display:flex;gap:0;margin:0;border:0;padding:0}.spotlight .artlink{min-height:0;aspect-ratio:1.65;flex:auto}.spotlight .description,.spotlight .contact{width:100%;max-width:none}.spotlight .description div{margin-top:12px}}
+.hushwear figure{position:absolute;inset:0;aspect-ratio:auto;background:radial-gradient(ellipse at 50% 55%,#c7ff714a,#0a140985 80%),url('hushwear/assets/stage.webp') center 39%/cover,#85b663;background-blend-mode:normal,multiply,normal}
+.hushwear figure img{position:absolute;top:13%;height:142%;width:auto;max-width:32%;object-fit:contain;object-position:center top;translate:-50% 0;transition:scale .45s;filter:drop-shadow(0 5px 12px #0d100965)}
+.hushwear figure img:first-child{left:26%}
+.hushwear figure img:nth-child(2){left:74%}
+.hushwear figure img:last-child{left:50%;top:4%;height:174%;max-width:39%}
 </style>
 </head>
 <body>
@@ -152,7 +157,7 @@ footer p{margin-bottom:12px}
     Contact for more info
   </a>
 </article>
-<article class="popclub">
+<article class="spotlight popclub">
   <a class="artlink" href="./popclub/" tabindex="-1" aria-label="Open PopClub India">
     <figure>
       <img loading="lazy" class="leaf" src="popclub/assets/leaf.webp" alt="">
@@ -164,6 +169,20 @@ footer p{margin-bottom:12px}
   </a>
   <a class="description" href="./popclub/"><div><span>Premium</span><b>₹30,000</b></div><h2>PopClub India</h2><p>Swipe through six soft drinks, build a virtual six-pack and save an image of your mix.</p></a>
   <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20I%E2%80%99d%20like%20more%20information%20about%20an%20interactive%20product%20website%20like%20PopClub%20India%20on%20the%20Premium%20plan." target="_blank" rel="noopener noreferrer" aria-label="Contact for more info about the PopClub India sample on WhatsApp">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>
+    Contact for more info
+  </a>
+</article>
+<article class="spotlight hushwear">
+  <a class="artlink" href="./hushwear/" tabindex="-1" aria-label="Open Hushwear Runway">
+    <figure>
+      <img loading="lazy" src="hushwear/assets/02.webp" alt="">
+      <img loading="lazy" src="hushwear/assets/03.webp" alt="">
+      <img loading="lazy" src="hushwear/assets/01.webp" alt="Three models wearing the Ronin tee, Apex racing jacket and Doomsday tee">
+    </figure>
+  </a>
+  <a class="description" href="./hushwear/"><div><span>Premium</span><b>₹30,000</b></div><h2>Hushwear Runway</h2><p>Swipe through 10 Indian streetwear looks. Tap a piece to pick a size or add the full outfit to a demo bag.</p></a>
+  <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20I%E2%80%99d%20like%20more%20information%20about%20a%20streetwear%20website%20like%20Hushwear%20Runway%20on%20the%20Premium%20plan." target="_blank" rel="noopener noreferrer" aria-label="Contact for more info about the Hushwear Runway sample on WhatsApp">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>
     Contact for more info
   </a>

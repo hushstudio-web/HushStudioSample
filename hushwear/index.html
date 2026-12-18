@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c100b">
+<title>HUSHWEAR — Indian Streetwear Runway</title>
+<meta name="description" content="An interactive Indian streetwear collection. Ten looks inspired by Avengers: Doomsday, anime and motorsport.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" as="image" href="assets/01.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/stage.webp">
+<link rel="preload" as="font" crossorigin type="font/ttf" href="fonts/Oswald_700Bold.ttf">
+<link rel="stylesheet" href="runway.css">
+<script defer src="looks.js"></script>
+<script defer src="runway.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M20.5 4.9a5.65 5.65 0 0 0-8 0l-.5.55-.5-.55a5.65 5.65 0 0 0-8 8L12 21l8.5-8.1a5.65 5.65 0 0 0 0-8Z"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4.1 7.4h15.8L21 21H3L4.1 7.4Z M8.3 9V6a3.7 3.7 0 1 1 7.4 0v3"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5Z" stroke-width="1.1" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="drag" viewBox="0 0 32 24"><path d="M3 12h7m12 0h7M6 9l-3 3 3 3M26 9l3 3-3 3"/><rect x="10" y="2.5" width="12" height="19" rx="6"/><path d="M16 7v3"/></symbol>
+<symbol id="stripes" viewBox="0 0 38 24"><path fill="currentColor" stroke="none" d="M11 1h7L7 23H0zm10 0h7L17 23h-7zm10 0h7L27 23h-7z"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+</svg>
+<div class="site">
+<div class="stage" aria-hidden="true"><div class="light"></div><div class="shade"></div></div>
+<header>
+<button class="wordmark" data-action="home" aria-label="Hushwear home">HUSHWEAR<span>™</span></button>
+<nav aria-label="Main"><button data-action="close" aria-current="page">Runway</button><button data-action="collection">Collection</button><button data-action="about">About</button></nav>
+<div class="utilities">
+<button class="saved-link" data-action="saved" aria-label="Saved looks"><svg><use href="#heart"/></svg><span id="saved-dot" hidden></span></button>
+<button class="bag-link" data-action="bag"><svg><use href="#bag"/></svg><span class="bag-label">Bag</span><span id="bag-count">0</span></button>
+<button class="mobile" data-action="menu" aria-label="Open menu"><svg><use href="#menu"/></svg></button>
+</div>
+</header>
+<main aria-roledescription="carousel" aria-label="Streetwear runway">
+<div id="models" aria-label="Drag or use arrow keys to change look"><div id="ghost" aria-hidden="true"></div></div>
+<section class="caption" aria-labelledby="title"><div class="copy">
+<div class="eyebrow"><svg><use href="#stripes"/></svg><span id="theme"></span></div>
+<h1 id="title"></h1><p id="story"></p></div>
+<div class="callouts"><button class="primary shop" data-action="shop"><svg><use href="#bag"/></svg>Shop the look<span class="cost"></span></button>
+<button class="circle favorite" data-action="favorite" aria-label="Save this look" aria-pressed="false"><svg><use href="#heart"/></svg></button></div>
+</section>
+<section class="products" aria-label="Individual pieces"><h2>In this look</h2><div id="pieces"></div></section>
+</main>
+<footer>
+<div class="progress"><span>Look</span><b id="counter">01</b><span class="rule"></span><span>10</span><button class="circle play" data-action="play" title="Play runway" aria-label="Play runway"><svg><use href="#play"/></svg></button></div>
+<div class="film"><button class="circle" data-action="prev" aria-label="Previous look"><svg><use href="#prev"/></svg></button>
+<div class="frames"></div>
+<button class="circle" data-action="next" aria-label="Next look"><svg><use href="#next"/></svg></button></div>
+<div class="drag"><svg><use href="#drag"/></svg>Drag to explore</div>
+</footer>
+</div>
+<dialog id="panel" aria-labelledby="panel-title"><div class="sheet"><div class="panel-head"><h2 id="panel-title"></h2><button class="circle" data-action="close" autofocus aria-label="Close"><svg><use href="#close"/></svg></button></div>
+<div id="content"></div><div id="end"></div></div></dialog>
+<div id="status" role="status" aria-atomic="true"></div><div id="toast" hidden></div>
+<noscript>Enable JavaScript to browse the Hushwear collection.</noscript>
+</body></html>
