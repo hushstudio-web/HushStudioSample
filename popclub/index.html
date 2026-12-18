@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fe6404">
+<meta name="description" content="Explore six fizzy favourites in India and make a virtual six-pack of your own. An interactive beverage design by Hush Studio.">
+<title>PopClub India · Mix your six</title>
+<link rel="preload" href="fonts/popclub.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fanta.webp" as="image">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="spin.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<section id="drinks" class="hero" aria-label="Explore the drinks" aria-roledescription="carousel">
+  <div class="backdrop" aria-hidden="true"><div id="current-bg"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="fizz" aria-hidden="true"></canvas>
+  <header class="top">
+    <a href="#drinks" class="logo" aria-label="PopClub home">PopClub<span class="rays" aria-hidden="true"><i></i><i></i><i></i></span></a>
+    <nav aria-label="Main navigation" id="main-nav">
+      <a href="#drinks" class="selected">Drinks</a>
+      <a href="#mix">Mix a Pack</a>
+      <button type="button" data-about>About</button>
+    </nav>
+    <div class="tools">
+      <button type="button" class="open-pack" aria-haspopup="dialog" data-pack><span class="bag" aria-hidden="true"></span> My Pack <span class="total">0</span></button>
+      <button type="button" class="menu" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="stage" id="stage" aria-label="Swipe or use the arrow keys to change drink">
+    <div id="scene" aria-hidden="true">
+      <div id="headline"><span>FANTA</span></div>
+      <div id="pieces"></div>
+      <div class="cast"></div>
+      <div class="can-anchor" id="can-anchor">
+        <div class="lift"><div id="pivot"><div class="can-body">
+          <img id="hero-can" src="assets/fanta.webp" fetchpriority="high" alt="" draggable="false">
+          <canvas id="turn"></canvas>
+        </div></div></div>
+      </div>
+    </div>
+    <button type="button" class="step prev" aria-label="Previous drink"><span></span></button>
+    <button type="button" class="step next" aria-label="Next drink"><span></span></button>
+  </div>
+  <div class="dock">
+    <div class="drink-meta" aria-live="polite" aria-atomic="true">
+      <h1 id="title">Fanta Orange</h1><p><span id="kind">Orange soda</span><i></i>300 ml</p>
+    </div>
+    <div class="picker" role="group" aria-label="Choose a drink"></div>
+    <button class="solid hero-add" type="button"><span class="plus" aria-hidden="true"></span><span class="add-text">Add to pack</span></button>
+  </div>
+</section>
+<section id="mix" aria-labelledby="mix-title">
+  <div class="mix-wrap">
+    <div class="mix-head">
+      <h2 id="mix-title">Mix a Pack</h2>
+      <a class="back" href="#drinks">Browse drinks</a>
+    </div>
+    <p class="intro">Pick any six cans. Double up on your favourites or try one of each.</p>
+    <div class="builder">
+      <div class="mix-visual">
+        <div class="mix-top"><b class="mini-logo">PopClub</b><span class="progress" aria-live="polite">0 of 6</span></div>
+        <div class="rack" aria-label="Your six cans"></div>
+        <div class="mix-actions"><button type="button" class="link" id="fill">Surprise me</button><button type="button" class="link clear">Clear pack</button></div>
+      </div>
+      <div class="mix-list">
+        <div class="options" aria-label="Adjust the number of each drink"></div>
+        <button class="solid dark view" data-pack>View my pack</button>
+      </div>
+    </div>
+  </div>
+  <footer><span>A Hush Studio concept</span><button type="button" data-about>About PopClub</button></footer>
+</section>
+</main>
+<dialog id="pack" aria-labelledby="pack-title">
+  <div class="sheet">
+    <button class="close" type="button" aria-label="Close my pack" data-close></button>
+    <h2 id="pack-title">My Pack</h2>
+    <p class="pack-message"></p>
+    <div class="pack-preview"></div>
+    <div class="summary"></div>
+    <div class="sheet-actions">
+      <button type="button" id="download" class="solid dark">Save pack image</button>
+      <button type="button" id="edit" class="solid dark">Mix a pack</button>
+      <button type="button" class="link" data-close>Keep browsing</button>
+    </div>
+    <p class="footnote">Virtual six-pack only. No orders or payments.</p>
+  </div>
+</dialog>
+<dialog id="choose" aria-labelledby="choose-title">
+  <div class="sheet">
+    <button class="close" type="button" aria-label="Close drink picker" data-close></button>
+    <h2 id="choose-title">Pick a can</h2>
+    <div class="catalog"></div>
+  </div>
+</dialog>
+<dialog id="about" aria-labelledby="about-title">
+  <div class="sheet">
+    <button class="close" type="button" aria-label="Close about" data-close></button>
+    <span class="mini-logo">PopClub</span>
+    <h2 id="about-title">Six cans.<br>Your mix.</h2>
+    <p>PopClub India is an interactive soft drink showcase by <strong>Hush Studio</strong>. Swipe through the lineup, fill a virtual six-pack and save a picture of your mix.</p>
+    <p class="note">This independent portfolio concept uses AI-generated can artwork. Packaging may differ from the products sold in India. All trademarks belong to their respective owners. There’s no brand sponsorship or affiliation.</p>
+    <button type="button" class="solid dark" data-close>Back to PopClub</button>
+  </div>
+</dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -81,6 +81,21 @@ footer p{margin-bottom:12px}
 .support p{color:#dedfd9}
 .support h3{font-size:1.08rem}
 @media(max-width:760px){.support summary{align-items:flex-start;flex-direction:column;gap:12px}.support .more{justify-content:space-between;width:100%}.support{margin:18px 0}}
+.popclub{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-content:center;gap:0 4vw;border-top:1px solid #d6d6d1;padding-top:clamp(28px,3vw,48px);margin-top:12px}
+.popclub .artlink{grid-row:span 2;align-self:stretch;display:block;position:relative;min-height:230px}
+.popclub .artlink:focus-visible{outline:3px solid #b53100}
+.popclub figure{position:absolute;inset:0;aspect-ratio:auto;background:radial-gradient(ellipse at 49% 45%,#ffca43,#ff7704 62%,#e93a02 110%);isolation:isolate}
+.popclub figure img{position:absolute;object-fit:fill;filter:drop-shadow(0 10px 7px #6412003f);transition:scale .45s}
+.popclub .featured{height:79%;width:auto;aspect-ratio:.435;left:50%;top:50%;transform:translate(-50%,-50%) rotate(12deg);z-index:3}
+.popclub .wheel{height:44%;width:auto;left:14%;bottom:7%;transform:rotate(-25deg);z-index:2}
+.popclub .wedge{height:41%;width:auto;right:15%;top:5%;transform:rotate(20deg)}
+.popclub .cube{height:21%;width:auto;right:25%;bottom:14%;transform:rotate(14deg)}
+.popclub .leaf{height:20%;width:auto;left:22%;top:10%;transform:rotate(69deg)}
+.popclub .description{align-self:end;max-width:32rem}
+.popclub .description div{margin-top:0}
+.popclub .contact{max-width:32rem;align-self:start}
+@media(prefers-reduced-motion:no-preference){.popclub .artlink:hover img{scale:1.07}}
+@media(max-width:760px){.popclub{display:flex;gap:0;margin:0;border:0;padding:0}.popclub .artlink{min-height:0;aspect-ratio:1.65;flex:auto}.popclub .description,.popclub .contact{width:100%;max-width:none}.popclub .description div{margin-top:12px}}
 </style>
 </head>
 <body>
@@ -133,6 +148,22 @@ footer p{margin-bottom:12px}
 <article>
   <a href="./ocean-crest/"><figure><img src="ocean-crest/dusk.webp" alt="Ocean Crest in Dona Paula at sunset"></figure><div><span>Premium</span><b>₹30,000</b></div><h2>Ocean Crest</h2><p>Pick a floor and tour a 3D apartment concept in Dona Paula.</p></a>
   <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20I%27d%20like%20more%20information%20about%20a%203D%20property%20tour%20like%20Ocean%20Crest%20on%20the%20Premium%20plan." target="_blank" rel="noopener noreferrer" aria-label="Contact for more info about the Ocean Crest sample on WhatsApp">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>
+    Contact for more info
+  </a>
+</article>
+<article class="popclub">
+  <a class="artlink" href="./popclub/" tabindex="-1" aria-label="Open PopClub India">
+    <figure>
+      <img loading="lazy" class="leaf" src="popclub/assets/leaf.webp" alt="">
+      <img loading="lazy" class="wheel" src="popclub/assets/orange.webp" alt="">
+      <img loading="lazy" class="wedge" src="popclub/assets/wedge.webp" alt="">
+      <img loading="lazy" class="cube" src="popclub/assets/cube.webp" alt="">
+      <img loading="lazy" class="featured" src="popclub/assets/fanta.webp" alt="An ice-cold Fanta can surrounded by orange slices and ice">
+    </figure>
+  </a>
+  <a class="description" href="./popclub/"><div><span>Premium</span><b>₹30,000</b></div><h2>PopClub India</h2><p>Swipe through six soft drinks, build a virtual six-pack and save an image of your mix.</p></a>
+  <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20I%E2%80%99d%20like%20more%20information%20about%20an%20interactive%20product%20website%20like%20PopClub%20India%20on%20the%20Premium%20plan." target="_blank" rel="noopener noreferrer" aria-label="Contact for more info about the PopClub India sample on WhatsApp">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>
     Contact for more info
   </a>
