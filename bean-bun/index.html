@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bean &amp; Bun — Coffee &amp; Smash Burgers</title>
+  <meta name="description" content="Take a spin through the Bean & Bun menu, from a cold brew to a double smash. A café design concept by Hush Studio.">
+  <meta name="theme-color" content="#f8e9d2">
+  <link rel="icon" href="assets/object-3.webp">
+  <link rel="preload" href="assets/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/cold.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="bag-icon" viewBox="0 0 24 24"><path d="M4.6 7.5h14.8l1.2 12a1.5 1.5 0 0 1-1.5 1.5H4.9a1.5 1.5 0 0 1-1.5-1.5l1.2-12Z"/><path d="M8.5 10V6.3a3.5 3.5 0 1 1 7 0V10"/></symbol>
+      <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" d="M16 0C17.9 11.5 20 13.5 32 16 20 18.5 17.9 20.5 16 32 14.1 20.5 12 18.5 0 16 12 13.5 14.1 11.5 16 0Z"/></symbol>
+      <symbol id="plus" viewBox="0 0 20 20"><path d="M3 10H17M10 3V17"/></symbol>
+      <symbol id="x" viewBox="0 0 20 20"><path d="M4 4L16 16M4 16L16 4"/></symbol>
+    </defs>
+  </svg>
+  <header class="mast" id="mast">
+    <a class="brand" href="#coffee" aria-label="Bean and Bun home">Bean &amp; Bun<svg aria-hidden="true"><use href="#star"/></svg></a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#coffee" aria-current="location">Coffee</a>
+      <a href="#burgers">Burgers</a>
+      <a href="#menu">Menu</a>
+      <a href="#story">Our Story</a>
+    </nav>
+    <div class="tools">
+      <button class="bag-trigger" aria-haspopup="dialog"><svg class="icon"><use href="#bag-icon"/></svg><span>Bag (<span id="bag-count">0</span>)</span></button>
+      <button class="mobile-nav" aria-controls="nav" aria-expanded="false" aria-label="Open navigation"><i></i><i></i></button>
+    </div>
+  </header>
+  <main>
+    <div id="coffee" data-nav="coffee">
+      <section class="hero" aria-labelledby="coffee-title">
+        <div class="sun" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="decor" aria-hidden="true"></div>
+          <h1 id="coffee-title"><span class="left-word">Cold</span> <span class="right-word">Brew</span></h1>
+          <div class="shadow"></div>
+          <div class="hero-cup">
+            <img class="cup" src="assets/cold.webp" fetchpriority="high" width="890" height="1335" alt="Bean & Bun cold brew with swirls of vanilla cream and ice">
+          </div>
+          <div class="shine" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+          <div class="hero-info">
+            <p>Slow-steeped for 18 hours, poured over ice with a swirl of vanilla cream.</p>
+            <button class="order" data-add="cold">Add to bag <span>₹195</span><svg class="icon"><use href="#plus"/></svg></button>
+          </div>
+          <div class="note" aria-hidden="true">
+            <svg viewBox="0 0 142 74"><path d="M139 12C118 57 70 55 77 29C84 3 133 53 9 63M25 48Q15 58 6 63L27 71"/></svg>
+            <span>House favourite!</span>
+          </div>
+          <a class="scroll-cue" href="#grind"><span class="mouse"></span>Scroll to explore</a>
+        </div>
+      </section>
+      <section class="grind" id="grind" aria-labelledby="grind-title">
+        <div class="grind-stage">
+          <div class="grind-art" aria-hidden="true">
+            <img src="assets/grinder.webp" alt="" width="880" height="1320" class="machine">
+            <div class="fall"></div>
+          </div>
+          <div class="story-copy">
+            <div class="label"><svg><use href="#star"/></svg> The coffee bar</div>
+            <h2 id="grind-title">The daily<br><em>grind.</em></h2>
+            <p>Our cold brew starts with a coarse grind of Indian arabica. Eighteen hours in cool water bring out notes of cocoa and toasted nuts.</p>
+            <a href="#menu" class="plain">See the menu</a>
+          </div>
+        </div>
+      </section>
+      <section class="scene pour has-steam" id="pour" aria-labelledby="pour-title">
+        <img class="scape" src="assets/pour.webp" width="1672" height="941" alt="A gooseneck kettle pouring hot water into a glass coffee dripper" loading="lazy">
+        <div class="story-copy">
+          <div class="label"><svg><use href="#star"/></svg> Hot coffee</div>
+          <h2 id="pour-title">Pour <em>over.</em></h2>
+          <p>For a hot cup, we bloom the grounds with a little water, then pour in slow circles for a bright, clean finish.</p>
+          <button class="order" data-add="pour">Add to bag <span>₹175</span><svg class="icon"><use href="#plus"/></svg></button>
+        </div>
+      </section>
+    </div>
+    <div id="burgers" data-nav="burgers">
+      <div class="unbox">
+      <section class="smash" aria-labelledby="burger-title">
+        <div class="diner-lights"></div>
+        <div class="cloth"></div>
+        <div class="burger-art"><img src="assets/burger.webp" width="1536" height="1024" alt="Double smash burger with melted cheese, pickles and grilled patties"></div>
+        <div class="story-copy">
+          <div class="label"><svg><use href="#star"/></svg> From the grill</div>
+          <h2 id="burger-title">Double<br><em>Smash</em></h2>
+          <p>Two crisp-edged beef patties, melted cheese, pickles and house sauce on a toasted brioche bun.</p>
+          <button class="order" data-add="double">Add to bag <span>₹325</span><svg class="icon"><use href="#plus"/></svg></button>
+        </div>
+        <a class="scroll-cue" href="#combo"><span class="mouse"></span>Scroll to explore</a>
+      </section>
+      <div id="combo" aria-hidden="true"></div>
+      <section class="scene meal" aria-labelledby="combo-title">
+        <img class="scape" src="assets/box.webp" width="1672" height="941" alt="An open checkerboard-lined meal box with a double smash, fries, dips and iced coffee" loading="lazy">
+        <div class="story-copy">
+          <div class="label"><svg><use href="#star"/></svg> House combo</div>
+          <h2 id="combo-title">The <em>Box</em></h2>
+          <p>A Double Smash, crispy fries, two dips and our signature Cold Brew.</p>
+          <button class="order" data-add="box">Add to bag <span>₹549</span><svg class="icon"><use href="#plus"/></svg></button>
+        </div>
+      </section>
+      </div>
+      <section class="scene sear has-steam" aria-labelledby="sear-title">
+        <img class="scape" src="assets/sear.webp" width="1672" height="941" alt="Hot iron pressing a burger patty against a steaming griddle" loading="lazy">
+        <div class="story-copy">
+          <div class="label"><svg><use href="#star"/></svg> Inside the kitchen</div>
+          <h2 id="sear-title">The <em>sear</em></h2>
+          <p>One hard press on a hot griddle gives each patty its lacy brown edge. A single flip, then a slice of cheese while the iron’s still hot.</p>
+          <a href="#menu" class="plain">See the menu</a>
+        </div>
+      </section>
+    </div>
+    <section id="menu" data-nav="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title">The menu</h2>
+      <div class="tabs" role="group" aria-label="Filter menu">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="coffee" aria-pressed="false">Coffee</button>
+        <button data-filter="food" aria-pressed="false">Burgers &amp; sides</button>
+      </div>
+      <div id="items"></div>
+      <p class="demo-note">Sample menu &amp; prices · Portfolio demo</p>
+    </section>
+    <section id="story" data-nav="story" aria-labelledby="story-title">
+      <div class="story-text">
+        <div class="label"><svg><use href="#star"/></svg> Our story</div>
+        <h2 id="story-title">One counter,<br>two cravings.</h2>
+        <p>Bean &amp; Bun started with a question over lunch in Goa. Why walk to a second stop for a good coffee after a great burger? We put the brew bar beside the griddle. Now the last sip of cold brew comes just as you reach for the last fry.</p>
+        <a class="plain" href="#coffee">Back to coffee</a>
+      </div>
+      <div class="pair"><img alt="" src="assets/cold.webp" loading="lazy"><img alt="" src="assets/burger.webp" loading="lazy"></div>
+    </section>
+  </main>
+  <footer>
+    <a href="#coffee" class="brand">Bean &amp; Bun<svg aria-hidden="true"><use href="#star"/></svg></a>
+    <span>A fictional café by <a href="https://hushstudio-web.github.io/HushStudioSample/" target="_blank" rel="noopener">Hush Studio</a></span>
+  </footer>
+  <dialog id="bag" aria-labelledby="bag-title">
+    <div class="bag-top"><h2 id="bag-title">Your bag</h2><form method="dialog"><button class="round" aria-label="Close bag"><svg class="icon"><use href="#x"/></svg></button></form></div>
+    <div id="basket"></div>
+    <div id="bag-bottom"></div>
+    <span class="sr" id="status" role="status"></span>
+  </dialog>
+</body>
+</html>

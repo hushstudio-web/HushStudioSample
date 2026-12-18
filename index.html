@@ -101,6 +101,21 @@ footer p{margin-bottom:12px}
 .hushwear figure img:first-child{left:26%}
 .hushwear figure img:nth-child(2){left:74%}
 .hushwear figure img:last-child{left:50%;top:4%;height:174%;max-width:39%}
+#bean-bun{scroll-margin-top:24px}
+.bean-bun{position:relative;isolation:isolate;background:radial-gradient(ellipse at 47% 37%,#fff6e6,#f1d6b2)}
+.bean-bun img{position:absolute;object-fit:contain;filter:drop-shadow(2px 6px 4px #57251129)}
+.bean-bun .roast{left:14%;top:14%;width:11%;height:14%;rotate:65deg}
+.bean-bun .ice{left:35%;top:23%;width:13%;height:15%;rotate:-12deg}
+.bean-bun .brew{right:10%;top:7%;width:44%;height:79%;rotate:10deg}
+.bean-bun .smash{left:5%;bottom:7%;width:61%;height:52%;rotate:-5deg}
+@media(min-width:1250px){section{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:1.7vw}article:not(.spotlight) h2{font-size:clamp(1.5rem,1.98vw,1.96rem)}}
+@media(min-width:761px) and (max-width:1249px){
+  section{grid-template-columns:repeat(6,minmax(0,1fr));gap:38px 2.4vw}
+  article:not(.spotlight){grid-column:span 2}
+  article:nth-child(4),article:nth-child(5){grid-column:span 3}
+  article:nth-child(4) figure,article:nth-child(5) figure{aspect-ratio:1.9}
+  article:not(.spotlight) h2{font-size:clamp(1.55rem,2.55vw,2.15rem)}
+}
 </style>
 </head>
 <body>
@@ -139,6 +154,23 @@ footer p{margin-bottom:12px}
 <article>
   <a href="./standard/"><figure><img src="standard/villa.webp" alt="Poolside view of a villa in Goa"></figure><div><span>Standard</span><b>₹18,000</b></div><h2>Casa Sol</h2><p>Tour a villa in Assagao and try the viewing request form.</p></a>
   <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20I%27d%20like%20more%20information%20about%20the%20Standard%20plan." target="_blank" rel="noopener noreferrer" aria-label="Contact for more info about the Standard plan on WhatsApp">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>
+    Contact for more info
+  </a>
+</article>
+<article id="bean-bun">
+  <a href="./bean-bun/">
+    <figure class="bean-bun">
+      <img src="bean-bun/assets/object-3.webp" class="roast" alt="">
+      <img src="bean-bun/assets/object-4.webp" class="ice" alt="">
+      <img src="bean-bun/assets/cold.webp" class="brew" alt="Bean &amp; Bun iced coffee">
+      <img src="bean-bun/assets/burger.webp" class="smash" alt="Double smash burger">
+    </figure>
+    <div><span>Standard</span><b>₹18,000</b></div>
+    <h2>Bean &amp; Bun</h2>
+    <p>Scroll from cold brew to smash burgers and try a demo order.</p>
+  </a>
+  <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20I%E2%80%99d%20like%20more%20information%20about%20a%20caf%C3%A9%20website%20like%20Bean%20%26%20Bun%20on%20the%20Standard%20plan." target="_blank" rel="noopener noreferrer" aria-label="Contact for more info about Bean &amp; Bun on the Standard plan on WhatsApp">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>
     Contact for more info
   </a>
