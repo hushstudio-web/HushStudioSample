@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#7853bd">
+<title>Amore Gelato — The gelato counter • HUSH Studio concept</title>
+<meta name="description" content="Spin an Amore gelato jar, build your trio and explore stores across India. An independent website concept by HUSH Studio.">
+<link rel="icon" href="assets/amore.png"><link rel="preload" href="assets/Anton400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/label0.webp" as="image"><link rel="preload" href="assets/jar0.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="bagIcon" viewBox="0 0 24 24"><path d="M4.5 7.5h15l1 13h-17zM8.5 9V6a3.5 3.5 0 1 1 7 0v3"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="spin" viewBox="0 0 28 24"><path d="M17 18C23 17.5 27 15 27 12s-5.8-6-13-6S1 8.6 1 12c0 3 4 5.1 10 5.9m-3-3.8 4 3.9-4 3"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.75"/><path d="m16.5 16.5 5 5"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5.5h18V15"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(-9 12 12)"/><path d="M7.7 9h.1m4.2 3h.01m4 3h.1" stroke-width="3"/></symbol>
+<symbol id="flower" viewBox="0 0 40 40"><path d="M20 10C22-5 36 1 28 12c14-8 19 7 3 8 16 2 10 16-3 8 8 13-7 18-8 2-2 16-16 11-8-2-13 8-19-6-3-8-16-1-10-16 3-8C4 1 18-5 20 10Z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<a href="#flavours" class="skip">Skip to the menu</a>
+<header id="top">
+ <a href="#counter" class="logo" aria-label="Amore Gelato home"><img src="assets/amore.png" alt="Amore gelato &amp; sorbetto"></a>
+ <nav id="nav" aria-label="Primary"><a href="#flavours">Flavours</a><a href="#trio">Build a trio</a><a href="#stores">Find a store</a><a href="#story">Our story</a><a href="#partners">Franchise</a></nav>
+ <div class="utilities"><button type="button" id="find" aria-label="Search gelato"><svg><use href="#zoom"/></svg></button><button type="button" class="bagOpen"><svg><use href="#bagIcon"/></svg><span>Bag</span><b id="badge">0</b></button><button id="hamb" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button></div>
+</header>
+<main>
+<section id="counter" aria-label="Featured gelato">
+ <div class="hero">
+  <a class="concept-link" href="../#amore" aria-label="Independent concept by Hush Studio. Return to the portfolio.">Independent concept by Hush Studio</a>
+  <div class="glare"></div><div class="grain"></div>
+  <div class="stage" role="region" aria-roledescription="carousel" aria-label="Featured flavours">
+   <div id="title" aria-hidden="true"><span>BLUEBERRY</span></div>
+   <div id="fruit" aria-hidden="true"></div><div class="ground"></div>
+   <div class="object">
+    <div id="motion"><div class="float"><div id="jar" role="button" tabindex="0" aria-label="Rotate Blueberry Cheesecake jar. Drag or use the arrow keys.">
+     <img id="fallback" alt="" draggable="false" src="assets/jar0.webp"><canvas id="model" width="1160" height="1230" aria-hidden="true"></canvas>
+    </div></div></div>
+   </div>
+   <button id="left" class="step" aria-label="Previous flavour"><svg><use href="#prev"/></svg></button>
+   <button id="right" class="step" aria-label="Next flavour"><svg><use href="#next"/></svg></button>
+   <button type="button" id="spinBtn"><svg><use href="#spin"/></svg>Drag to spin</button>
+  </div>
+  <p id="tastingNote" aria-hidden="true"></p>
+  <div class="dock">
+   <div aria-live="polite" aria-atomic="true" class="meta"><h1 id="flavourName">Blueberry Cheesecake</h1><button id="details"><span>500 ml</span><i></i><b>₹428.57</b></button></div>
+   <div id="switch" role="group" aria-label="Choose a featured flavour"></div>
+   <button type="button" class="pill light" id="addHero"><svg><use href="#plus"/></svg>Add to trio</button>
+  </div>
+ </div>
+</section>
+<section id="trio">
+ <svg class="wave" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" stroke="none" d="M0 47Q108 4 231 36T505 38T825 45T1147 39T1440 26V85H0Z"/></svg>
+ <div class="wrap mix">
+  <div class="mix-copy"><div class="kicker"><svg><use href="#flower"/></svg> Your tasting box</div>
+   <h2>Build a trio</h2><p>Pick three flavours. Go all in on a favourite or let us surprise you.</p>
+   <div class="tools"><button id="random" class="pill pink"><svg><use href="#shuffle"/></svg>Surprise me</button><button id="clear" class="simple">Clear trio</button></div>
+  </div>
+  <div class="mix-card"><div id="trioStage"></div><div class="tray"><span id="tally">0 of 3</span><button class="simple" id="download"><svg><use href="#save"/></svg>Save my mix</button><button class="pill dark" id="boxBag">Add trio to bag</button></div></div>
+ </div>
+</section>
+<div class="ticker" aria-label="Offer information"><div id="tickerText"></div></div>
+<section class="wrap" id="flavours">
+ <div class="cat-head"><h2>All flavours</h2><label class="search"><svg><use href="#zoom"/></svg><input id="term" type="search" autocomplete="off" placeholder="Search flavours" aria-label="Search flavours"></label></div>
+ <div id="filters" role="group" aria-label="Filter by collection"></div>
+ <div id="products"></div>
+ <div class="morewrap"><button id="more" class="pill dark"></button></div>
+</section>
+<section id="stores">
+ <div class="wrap store-layout">
+  <div class="go"><div class="kicker"><svg><use href="#pin"/></svg>Amore in India</div><h2>Find a store</h2>
+  <div id="places" role="group" aria-label="Select a state"></div>
+  <div id="outlets" role="group" aria-label="Select a shop"></div>
+  </div>
+  <div class="trip">
+    <svg class="trail" viewBox="0 0 620 550" aria-hidden="true"><path d="M-80 390C110 188-18 178 20 405s200-48 95-143S-25 23 180 74s391 202 410 49c16-110-168-44-47-1s162 403-89 383" stroke-width="2.5" stroke-dasharray="7 10"/></svg>
+    <div class="postcard" id="postcard"></div>
+    <div class="stamp"><svg viewBox="0 0 150 150"><defs><path id="textPath" d="M75 75m-54 0a54 54 0 1 1 108 0a54 54 0 1 1-108 0"/></defs><text fill="currentColor" stroke="none" font-size="14" letter-spacing="2" font-weight="800"><textPath href="#textPath" textLength="332">AMORE GELATO  ✳  AMORE GELATO  ✳  </textPath></text><circle cx="75" cy="75" r="72"/><circle cx="75" cy="75" r="46"/></svg><svg class="stampPin"><use href="#pin"/></svg></div>
+  </div>
+ </div>
+</section>
+<section id="story" class="wrap">
+ <div class="storyTitle"><div class="kicker"><svg><use href="#flower"/></svg>Our story</div><h2>From Italy<br>with love</h2><a class="simple" href="https://www.youtube.com/watch?v=NrKwiMOyqwE" target="_blank" rel="noopener">Watch Amore’s story</a></div>
+ <div class="chapters">
+  <article><img loading="lazy" alt="Amore founders at the gelato counter" src="assets/l6.webp"><h3>A seaside beginning</h3><p>In 1960, Luigi Panero began making gelato in Sestri Levante on the Italian Riviera. His recipes and craft inspired Amore’s founders in India.</p></article>
+  <article><img loading="lazy" alt="Amore at the Italian gelato competition" src="assets/l9.webp"><h3>From coffee to masala latte</h3><p>Amore earned recognition at Italy’s SIGEP competition for its coffee gelato and two original flavours, Passaggio in India and Masala Latte.</p></article>
+  <article><img loading="lazy" alt="Scooping gelato at Amore" src="assets/f9.webp"><h3>A scoop for India</h3><p>Amore took its gelato to Shark Tank India. Today, its counter brings Italian classics together with Alphonso mango, royal kulfi and a range of dairy-free flavours.</p><button id="readReviews" class="simple">Meet the tasters</button></article>
+ </div>
+</section>
+<section id="partners"><div class="split"><img loading="lazy" alt="Amore team sharing a scoop with guests" src="assets/h14.webp"><div><div class="kicker">Franchise opportunities</div><h2>Open an Amore</h2><p>Bring the gelato counter to your city. Amore helps partners choose a location, launch their shop, train a team and plan the menu.</p><button class="pill light" id="partner">Explore partnerships</button></div></div></section>
+</main>
+<footer><div class="wrap">
+ <div class="footer-grid"><a href="#counter" class="logo"><img src="assets/amore.png" loading="lazy" alt="Amore Gelato"></a>
+ <div><strong>Explore</strong><a href="#flavours">All flavours</a><a href="#trio">Build a trio</a><a href="#stores">Store locator</a><a href="#story">Our story</a></div>
+ <div><strong>Get in touch</strong><button id="contact">Contact Amore</button><a href="mailto:sales@amoregelato.com">Corporate orders</a><a href="https://www.instagram.com/amoregourmetgelato/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/amoregelato" target="_blank" rel="noopener">Facebook</a></div>
+ <div><strong>Amore online</strong><a href="https://amoregelato.com/" target="_blank" rel="noopener">Official shop</a><a href="https://amoregelato.com/account" target="_blank" rel="noopener">Amore account</a><a href="https://amoregelato.com/pages/legacy" target="_blank" rel="noopener">Full legacy</a><a href="https://amoregelato.com/#ContactFooter" target="_blank" rel="noopener">Newsletter</a></div></div>
+ <div class="credit"><span>Independent concept by <a href="../#amore">HUSH Studio</a> · Demo bag only</span><div><a href="https://amoregelato.com/policies/privacy-policy">Privacy</a><a href="https://amoregelato.com/policies/refund-policy">Refunds</a><a href="https://amoregelato.com/policies/terms-of-service">Terms</a></div></div>
+</div></footer>
+<dialog id="panel" aria-labelledby="panelTitle"><button type="button" class="x" aria-label="Close"><svg><use href="#close"/></svg></button><div id="contents"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>
