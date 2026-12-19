@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pitchside — Wankhede Stadium, Mumbai</title>
+<meta name="description" content="Explore Wankhede Stadium in 3D. Choose a stand, try the view from a seat and make a demo booking.">
+<meta name="theme-color" content="#060f21">
+<link rel="icon" href="assets/mark.svg"><link rel="preload" as="image" href="assets/aerial.webp"><link rel="preload" as="font" type="font/woff" href="assets/barlow-condensed-7.woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 6a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v4a2 2 0 0 0 0 4v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-4a2 2 0 0 0 0-4Z"/><path d="M15 5v2m0 4v2m0 4v2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+<symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5M12 12v10"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5m0-9v.3"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+<symbol id="i-drag" viewBox="0 0 24 24"><path d="M5 12 3.5 10a1.4 1.4 0 0 0-2 2l5.4 7A6 6 0 0 0 12 21c4 0 7-2 7-6V9a1.4 1.4 0 0 0-3 0v2-4a1.5 1.5 0 0 0-3 0v3-4a1.5 1.5 0 0 0-3 0v4-6a1.6 1.6 0 0 0-3.2 0v10Z" transform="translate(1.4 0)"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.5 12Q12-4 22.5 12 12 28 1.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m0-5-5 5"/></symbol>
+</svg>
+<div id="site">
+  <main id="home">
+    <div class="photographs" aria-hidden="true">
+      <img class="scene active" alt="" src="assets/aerial.webp" fetchpriority="high">
+      <img class="scene" alt="" src="assets/stands.webp">
+      <img class="scene" alt="" src="assets/pitch.webp">
+    </div>
+    <section class="hero">
+      <div class="location"><svg><use href="#i-pin"/></svg>Mumbai, India</div>
+      <h1>Wankhede<br><em>Stadium</em></h1>
+      <button id="fixture" aria-haspopup="dialog"></button>
+      <div class="actions">
+        <button class="btn gold" id="book"><svg><use href="#i-ticket"/></svg>Book tickets</button>
+        <button class="btn glass" id="explore"><svg><use href="#i-cube"/></svg>Explore 3D</button>
+      </div>
+    </section>
+    <div class="scenes" role="group" aria-label="Stadium views">
+      <button aria-pressed="true" aria-label="Aerial view"><img alt="" src="assets/aerial.webp"><span>Aerial</span></button>
+      <button aria-pressed="false" aria-label="View from the stands"><img alt="" src="assets/stands.webp"><span>Stands</span></button>
+      <button aria-pressed="false" aria-label="Pitch view"><img alt="" src="assets/pitch.webp"><span>Pitch</span></button>
+    </div>
+    <button id="about" class="quiet"><svg><use href="#i-info"/></svg>Demo booking</button>
+  </main>
+  <section id="viewer" hidden aria-label="Interactive 3D stadium">
+    <canvas id="field" aria-label="Stadium model. Drag to look around or use the arrow keys. Use plus or minus to zoom." tabindex="0"></canvas>
+    <div id="markers"></div>
+    <div id="look">
+      <button class="round" id="zoomIn" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
+      <button class="round" id="zoomOut" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
+      <button class="round" id="reset" aria-label="Reset view"><svg><use href="#i-reset"/></svg></button>
+    </div>
+    <div id="step"></div>
+    <div id="tray"></div>
+  </section>
+  <header>
+    <button id="brand" aria-label="Pitchside home"><img alt="" width="47" height="38" src="assets/mark.svg"><span>Pitchside</span></button>
+    <div class="tools">
+      <button class="round" aria-label="Turn stadium sound on" aria-pressed="false" id="sound"><svg><use href="#i-silent"/></svg></button>
+      <button class="round" aria-label="Enter fullscreen" id="expand"><svg><use href="#i-expand"/></svg></button>
+      <button class="glass btn" id="wallet"><svg><use href="#i-ticket"/></svg>My tickets</button>
+    </div>
+  </header>
+</div>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="sheet" id="sheet"></div></dialog>
+<div id="notice" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
