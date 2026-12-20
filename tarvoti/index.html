@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a5deea">
+<meta name="robots" content="noindex,nofollow">
+<title>TARVOTI — Premium toffees from Goa</title>
+<meta name="description" content="Explore the flavours of TARVOTI in a seaside shop concept by HUSH Studio. Turn the signature tin, mix a pair of toffees and try the demo bag.">
+<link rel="icon" href="icon.svg">
+<link rel="preload" as="image" href="media/coast.webp">
+<link rel="preload" as="font" type="font/woff" href="type/title2.woff" crossorigin>
+<link rel="stylesheet" href="main.css">
+<script defer src="studio.js"></script>
+<script defer src="shop.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<defs>
+<filter id="removeWhite" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1.3 -1.3 -1.3 3.84 0"/></filter>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4.3 7.6h15.4l1.1 12a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2zM8.4 10V6a3.6 3.6 0 1 1 7.2 0v4"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4.5v-15L7 9z"/><path class="mute" d="m16.5 9.5 5 5m0-5-5 5"/><path class="play" d="M16 8a5 5 0 0 1 0 8m3-11a9.5 9.5 0 0 1 0 14"/></symbol>
+<symbol id="anchor" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5"/><path d="M12 7v15M7 10h10M2 14l1-1 3 3M22 14l-1-1-3 3M3 14c0 5 7 6 9 8 2-2 9-3 9-8"/></symbol>
+<symbol id="gull" viewBox="0 0 50 20"><path fill="currentColor" stroke="none" d="M0 5Q14 2 24 13Q32 0 49 2Q34 4 25 19Q15 8 0 5"/></symbol>
+<symbol id="turn" viewBox="0 0 32 24"><path d="m11 12 4 4-4 4M15 16C7 16 2 14 2 11s6-5 14-5 14 2 14 5c0 2-3 4-9 4.8"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></symbol>
+<symbol id="waves" viewBox="0 0 135 16"><path d="M0 7q11 -11 22 0t22 0t22 0t22 0t22 0t22 0" stroke-width="5"/></symbol>
+</defs></svg>
+<a class="skip" href="#shop">Skip to shop</a>
+<header id="mast">
+ <a href="#home" class="brand" aria-label="Tarvoti home"><img src="media/brand.webp" alt="TARVOTI"></a>
+ <nav id="mainNav" aria-label="Main navigation">
+  <a href="#shop">Shop toffees</a><a href="#story">Our story</a><a href="#faq">FAQs</a><a href="#contact">Contact</a>
+ </nav>
+ <div class="tools">
+  <button id="audio" class="circle" aria-label="Ocean sounds" aria-pressed="false" title="Play ocean sounds"><svg><use href="#sound"/></svg></button>
+  <button id="openBag" class="pill navy"><svg><use href="#bag"/></svg><span>Bag</span><b id="qty">0</b></button>
+  <button id="toggle" class="circle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><i></i><i></i></button>
+ </div>
+</header>
+<main>
+<section id="home" aria-label="Featured toffees" aria-roledescription="carousel">
+ <div class="sky" aria-hidden="true">
+  <div class="panorama"></div><div class="tint"></div>
+  <div class="horizon"><img class="sail" src="media/ship.webp" alt=""></div>
+  <div class="flock"><svg><use href="#gull"/></svg><svg><use href="#gull"/></svg><svg><use href="#gull"/></svg></div>
+  <div class="water"></div><div class="glints"></div>
+ </div>
+ <div class="intro">
+  <div id="copy" aria-live="polite" aria-atomic="true">
+  <div class="eyebrow"><svg><use href="#anchor"/></svg><span id="kicker">Premium toffees</span></div>
+  <h1 id="heroTitle">A taste<br><em>of Goa<span>.</span></em></h1>
+  <p id="desc">Buttery salted caramel and roasted nuts, wrapped in a little piece of Goa.</p>
+  </div>
+  <button class="pill primary" id="discover">Shop toffees</button>
+ </div>
+ <div class="exhibit">
+  <div class="floaties" aria-hidden="true">
+   <img src="media/bite1.webp" class="piece a" alt="">
+   <img src="media/bite0.webp" class="piece b" alt="">
+   <img src="media/bite4.webp" class="piece c" alt="">
+   <img src="media/bite5.webp" class="piece d" alt="">
+   <img src="media/bite4.webp" class="piece e" alt="">
+   <img src="media/bite2.webp" class="piece f" alt="">
+  </div>
+  <div class="pack" id="spinner">
+    <div id="roll"><canvas id="model" width="960" height="960" role="img" aria-label="Illustrated Tarvoti almond tin"></canvas></div>
+  </div>
+ </div>
+ <div class="dock">
+  <a href="#shop" class="scroll"><span></span>Scroll to explore</a>
+  <div class="slider">
+   <button class="circle step" id="prev" aria-label="Previous product"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+   <div class="current"><button id="productName">Signature tin</button><div id="dots"></div></div>
+   <button class="circle step" id="next" aria-label="Next product"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <button id="spin" aria-label="Spin the product" title="Give it a spin"><svg><use href="#turn"/></svg><span>Drag to rotate</span></button>
+ </div>
+</section>
+<section id="shop" class="wide">
+ <div class="sectionTitle reveal"><div class="eyebrow"><svg><use href="#anchor"/></svg> The collection</div><h2>Pick your <em>flavour.</em></h2></div>
+ <div class="grid" id="catalog"></div>
+ <div id="mixed" class="reveal">
+  <div class="trio" aria-hidden="true"><img src="media/twin1.webp" alt=""><img src="media/twin3.webp" alt=""><img src="media/twin5.webp" alt=""></div>
+  <div class="mixCopy"><h3>Better together.</h3><p>Pair two flavours or try all three in one box.</p></div>
+  <button id="mixBtn" class="pill navy">Build a combo</button>
+ </div>
+</section>
+<section id="story">
+ <div class="wide split">
+  <div class="print reveal"><img loading="lazy" width="1100" height="1100" src="media/kitchen.webp" alt="Illustration of a plate of nut toffees by a Goan kitchen window">
+  <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="round" d="M60 60m-43 0 a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs><circle cx="60" cy="60" r="58" fill="#bb3828" stroke="none"/><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="36"/><text><textPath href="#round" textLength="269">MADE IN GOA  ✦  MADE IN GOA  ✦ </textPath></text><use href="#anchor" x="37" y="37" width="46" height="46"/></svg>
+  </div>
+  <div class="storyCopy reveal"><div class="eyebrow"><svg><use href="#anchor"/></svg>Our story</div>
+   <h2>A sailor’s <br><em>sweet tooth.</em></h2>
+   <p>In Konkani, <em>tarvoti</em> means sailor. For Hirendra Dhekne, it meant 22 years at sea. Back in Goa, Preethi Dhekne had a homemade toffee recipe she wanted to share.</p>
+   <p>In 2023, they started Arya Foods in Mormugao. Her butter caramel went into the toffees. His ships and lighthouses went on the tin.</p>
+   <button class="pill navy" id="viewTin">Explore the tin</button>
+  </div>
+ </div>
+</section>
+<section class="wide" id="faq">
+ <div class="reveal"><div class="eyebrow"><svg><use href="#anchor"/></svg>FAQs</div><h2>Good to <em>know.</em></h2></div>
+ <div class="questions reveal">
+ <details><summary>What makes each flavour different?</summary><p>Roast Almond pairs almonds with Madagascar Bourbon vanilla. Cashew Coffee adds a coffee note to the salted caramel, while Country Cashew has a little ginger in the finish.</p></details>
+ <details><summary>Can I mix flavours in one order?</summary><p>Yes. Pick any two 48 g packs, including two of the same flavour, or choose the trio for one of each.</p><button class="link" id="faqCombo">Build a combo</button></details>
+ <details><summary>What’s inside the signature tin?</summary><p>The illustrated 125 g tin holds 16 individually wrapped Roast Almond toffees. The tin is currently sold out. You can still explore its artwork above.</p></details>
+ <details><summary>Where can I check the ingredients?</summary><p>Use the pack details for the flavour you choose. TARVOTI toffees contain nuts and butter. For allergy information, always check the current packaging and confirm with TARVOTI before ordering.</p></details>
+ <details><summary>How can I place a real order?</summary><p>This is an independent concept store. The demo bag never charges you or sends an order. For current prices, availability and delivery, visit TARVOTI’s official store.</p><a href="https://tarvoti.com/collections/all" class="link" rel="noopener" target="_blank">Visit TARVOTI</a></details>
+ </div>
+</section>
+</main>
+<footer id="contact"><div class="wide">
+ <a class="brand" href="#home"><img loading="lazy" alt="TARVOTI" src="media/brand.webp"></a>
+ <div class="foot">
+  <div><h3>Say hello.</h3><a href="mailto:aryafoods@yahoo.com">aryafoods@yahoo.com</a><a href="tel:+917043186765">+91 70431 86765</a></div>
+  <div><h3>Find us.</h3><p>Arya Foods, Chicalim<br>Mormugao, Goa 403711</p><a href="https://www.instagram.com/tarvoti_goa/" target="_blank" rel="noopener">Instagram</a></div>
+  <div><h3>Explore.</h3><a href="#shop">Shop toffees</a><a href="#story">Our story</a><a href="#faq">FAQs</a></div>
+ </div>
+ <div class="credit"><span>Independent concept by <strong>HUSH Studio</strong> · Demo checkout only</span><a href="#home">Back to top</a></div>
+</div></footer>
+<dialog id="panel" aria-labelledby="panelTitle">
+ <div class="panelTop"><h2 id="panelTitle"></h2><button class="circle" id="close" aria-label="Close"><svg><use href="#x"/></svg></button></div>
+ <div id="panelBody"></div><div id="actions"></div>
+</dialog>
+<div id="live" role="status" class="sr"></div>
+</body>
+</html>
