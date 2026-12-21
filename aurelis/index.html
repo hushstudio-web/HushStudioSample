@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121b26">
+<title>Aurelis — Oceanfront Residences, Goa</title>
+<meta name="description" content="Explore 26 floors of Aurelis, a concept tower in Dona Paula, Goa. Pick a residence and step inside its rooms. A design concept by HUSH Studio.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="font" type="font/woff" href="fonts/montserrat.woff" crossorigin>
+<link rel="preload" as="image" href="media/tower.webp">
+<link href="style.css" rel="stylesheet">
+<script src="app.js" defer></script>
+</head>
+<body data-view="tower">
+<header>
+  <button class="brand" data-go="tower" aria-label="Aurelis home"><img src="mark.svg" alt="">AURELIS</button>
+  <nav aria-label="Explore Aurelis">
+    <button data-go="tower">Tower</button>
+    <button data-go="plan">Floor plan</button>
+    <button data-go="rooms">Interiors</button>
+  </nav>
+  <div class="tools">
+    <button id="sound" aria-label="Enable ocean sounds" aria-pressed="false"><span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="soundtext">Sound off</span></button>
+    <button id="fullscreen" class="circle" aria-label="Enter fullscreen" title="Fullscreen" data-icon="expand"></button>
+    <button id="menu" class="circle compactOnly" data-icon="menu" aria-label="Open navigation"></button>
+  </div>
+</header>
+<main>
+  <section id="tower" aria-label="Tower">
+    <div id="world">
+      <canvas id="landscape" role="img" aria-label="A slim bronze and glass tower above a palm-lined bay in Goa at sunset."></canvas>
+      <div class="shade"></div>
+      <div id="facade" aria-label="Choose a floor on the building">
+        <div id="beam"><span class="tag" aria-hidden="true"><b id="tagText">18</b></span></div>
+      </div>
+    </div>
+    <div class="intro">
+      <div class="location eyebrow"><span data-icon="pin"></span>Dona Paula, Goa</div>
+      <h1>Rise<br>above<br>the bay</h1>
+      <p>Twenty-six oceanfront residences.<br>One private home on each floor.</p>
+      <button class="glassButton" data-action="tour"><span data-icon="play"></span>Play guided tour</button>
+    </div>
+    <article class="selection panel" aria-label="Selected residence">
+      <div class="readout">
+        <div class="current">
+          <span class="eyebrow">Selected floor</span>
+          <button data-action="picker" class="floorNum" aria-label="Choose any floor"><span id="num">18</span><small>/ 26</small></button>
+        </div>
+        <div class="step">
+          <button class="circle" data-step="1" aria-label="Floor up" data-icon="up"></button>
+          <button class="circle" data-step="-1" aria-label="Floor down" data-icon="down"></button>
+        </div>
+      </div>
+      <div class="details">
+        <h2 id="type">Bay Residence</h2>
+        <dl>
+          <div><dt><span data-icon="bed"></span>Bedrooms</dt><dd id="beds">2</dd></div>
+          <div><dt><span data-icon="area"></span>Floor area</dt><dd id="size">2,180 sq ft</dd></div>
+          <div><dt><span data-icon="water"></span>View</dt><dd id="outlook">Arabian Sea</dd></div>
+        </dl>
+        <p class="compactOnly" id="shortSpecs"></p>
+      </div>
+      <button data-go="plan" class="primary"><span data-icon="plan"></span>View floor plan</button>
+    </article>
+    <div class="foot">
+      <div class="hint"><span data-icon="mouse"></span><span class="desktopOnly">Hover over the tower to select a floor</span><span class="compactOnly">Tap a floor to explore</span></div>
+      <div class="footActions">
+        <button data-action="picker"><span data-icon="grid"></span>All floors</button>
+        <button data-action="info" class="circle" aria-label="About this project" title="About Aurelis" data-icon="info"></button>
+      </div>
+    </div>
+  </section>
+  <section id="plan" hidden aria-label="Furnished floor plan">
+    <div class="floorbar">
+      <button class="smallbtn" data-go="tower"><span data-icon="tower"></span>Tower</button>
+      <div class="switcher"><button data-step="-1" aria-label="Floor down" data-icon="minus"></button><button data-action="picker"><span class="level"></span><span data-icon="down"></span></button><button data-step="1" aria-label="Floor up" data-icon="plus"></button></div>
+    </div>
+    <div class="planBody">
+      <div id="planFrame">
+        <div id="cutaway"><img id="model" alt=""><div id="points"></div></div>
+        <div class="caption"><span data-icon="hand"></span>Select a room to step inside</div>
+      </div>
+      <aside id="planDetails">
+        <div class="planLabel"><h2 id="planName"></h2><p id="planSpecs"></p></div>
+        <div id="roomList" aria-label="Choose an interior"></div>
+        <button class="primary" data-action="tour"><span data-icon="play"></span>Play guided tour</button>
+      </aside>
+    </div>
+  </section>
+  <section id="rooms" hidden aria-label="Room interiors">
+    <div id="scene" aria-label="Drag to look around, double-click to zoom"><div id="photo"></div></div>
+    <div class="roomShade"></div>
+    <div class="floorbar">
+      <button class="smallbtn" data-go="plan"><span data-icon="plan"></span>Floor plan</button>
+      <div class="switcher"><button data-step="-1" aria-label="Floor down" data-icon="minus"></button><button data-action="picker"><span class="level"></span><span data-icon="down"></span></button><button data-step="1" aria-label="Floor up" data-icon="plus"></button></div>
+    </div>
+    <div id="roomControls">
+      <button id="clean" class="circle" title="Hide controls" aria-label="Hide controls" data-icon="eye"></button>
+      <button id="plus" class="circle" title="Zoom in" aria-label="Zoom in" data-icon="zoomin"></button>
+      <button id="minus" class="circle" title="Zoom out" aria-label="Zoom out" data-icon="zoomout"></button>
+    </div>
+    <div id="roomInfo"><div class="eyebrow" id="roomMeta"></div><h2 id="roomTitle"></h2><div class="roomHints"><span data-icon="pan"></span>Drag to look around</div></div>
+    <div class="dock">
+      <button id="pause" class="circle" aria-label="Play guided tour" data-icon="play"></button>
+      <button class="circle" data-skip="-1" aria-label="Previous room" data-icon="prev"></button>
+      <div id="thumbs" aria-label="Interior gallery"></div>
+      <button class="circle" data-skip="1" aria-label="Next room" data-icon="next"></button>
+    </div>
+    <div id="timebar"></div>
+  </section>
+</main>
+<div id="announcer" role="status" aria-live="polite"></div>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="modalTitle"><h2 id="modalTitle"></h2><button class="circle" aria-label="Close" id="close" data-icon="close"></button></div>
+  <div id="modalBody"></div>
+</dialog>
+<noscript>Enable JavaScript to explore the building.</noscript>
+</body></html>
