@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore Hush Studio landing pages. DM or call for pricing and customisation. Every plan includes 6 months of free maintenance and unlimited minor updates from launch.">
+<meta name="description" content="Explore Hush Studio landing pages. DM or call for pricing and customisation. Every plan includes 2 months of free maintenance and unlimited minor updates from launch.">
 <title>Hush Studio | Landing page portfolio</title>
 <link rel="icon" href="hush.svg">
 <style>
@@ -147,15 +147,30 @@ footer p{margin-bottom:12px}
 @media(hover:hover){.veranda .artlink:hover .interior{opacity:1}}
 @media(prefers-reduced-motion:no-preference){.veranda .interior{transition:opacity .5s ease,transform .7s ease}}
 </style>
+<meta name="theme-color" content="#062e24">
+<link rel="stylesheet" href="festive/winter.css">
+<script defer src="festive/winter.js"></script>
 </head>
 <body>
-<header><strong><img src="hush.svg" alt="">Hush Studio</strong><a href="./Hush-Studio-Portfolio-Domain-Setup.pdf?v=43f29e9b" class="download" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download PDF</a></header>
+<div class="winter" id="top">
+  <div class="scenery" aria-hidden="true">
+    <picture><source media="(max-width: 660px)" srcset="festive/noel-phone.webp"><img fetchpriority="high" src="festive/noel.webp" alt=""></picture>
+    <div id="glow"></div>
+  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <header><strong><i class="mark"><svg aria-hidden="true" class="symbol" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 30"><path fill="#fffaf0" d="M8 0h10l-3 11h8L26 0h10l-8 30H18l3-11h-8l-3 11H0Z"/></svg><svg class="cap" aria-hidden="true" viewBox="0 0 44 31"><path d="M11 24c1-6 1-12 0-13-2 0-5 5-6 6-1-8 6-16 17-15 7 1 11 7 15 19Z" fill="#c52237"/><path d="M10 17c5-3 16-4 25-1l2 6-26 1Z" fill="#91152b"/><path d="M10 19q12-4 26-2c4 0 6 9 0 9-10-1-14-1-24 2-5 1-7-7-2-9Z" fill="#fffcf4"/><circle cx="6" cy="18" r="5" fill="#fff7e8"/></svg></i>Hush Studio</strong><div class="header-actions"><button id="motion" type="button" aria-pressed="true" aria-label="Snow and lights" hidden><svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path id="ray" d="M16 2v28M12 5l4 4 4-4M12 27l4-4 4 4"/><use href="#ray" transform="rotate(60 16 16)"/><use href="#ray" transform="rotate(120 16 16)"/></svg><span>Snow on</span></button><a href="./Hush-Studio-Portfolio-Domain-Setup.pdf?v=de98ea2f" class="download" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download PDF</a></div></header>
+  <div class="intro">
+    <p><svg aria-hidden="true" viewBox="0 0 48 22" fill="currentColor"><path d="M0 10.5H27V11.5H0zM38 0Q38.7 10 48 11Q38.7 12 38 22Q37.3 12 28 11Q37.3 10 38 0Z"/></svg>Merry Christmas</p>
+    <h1>Landing page<br><em>portfolio.</em></h1>
+  </div>
+</div>
 <main>
-<h1>Landing page portfolio<em>.</em></h1>
+
 <details class="support">
   <summary>
-    <span class="offer"><em>6 months</em> of free maintenance and unlimited minor updates
-      <span class="included">Included from launch with Basic, Standard and Premium, with or without setup.</span>
+    <svg aria-hidden="true" viewBox="0 0 48 48" class="gift" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M7 24h34v18H7zM4 16h40v8H4zM21 16h6v26h-6z"/><path d="M24 16c-4-17-19-12-12-4 2 3 7 4 12 4Zm0 0c4-17 19-12 12-4-2 3-7 4-12 4Z"/></svg>
+    <span class="offer"><em>2 months</em> of free maintenance and unlimited minor updates
+      <span class="included">Included from launch with every plan, with or without setup.</span>
     </span>
     <span class="more">What’s included</span>
   </summary>
@@ -166,10 +181,10 @@ footer p{margin-bottom:12px}
   </div>
 </details>
 <div class="pick">
-<p>Choose one of thirteen live demos to explore the design.</p>
+<h2>Explore 13 live demos</h2>
 <p class="quote" id="pricing"><a href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20my%20website%3F" target="_blank" rel="noopener noreferrer" aria-label="DM Hush Studio on WhatsApp">DM</a> or <a href="tel:+919322079425" aria-label="Call Hush Studio">call</a> for pricing and customisation.</p>
 </div>
-<section aria-label="Website samples">
+<section aria-label="Website samples" id="samples">
 <article>
   <a href="./basic/"><figure class="cafe"><img src="basic/latte.webp" alt="Iced coffee in the afternoon sun"></figure><div><span>Basic</span></div><h2>Melt Coffee Club</h2><p>Browse a café menu and draft a WhatsApp message.</p></a>
   <div class="actions">
