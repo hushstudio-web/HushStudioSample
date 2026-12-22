@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#57120c">
+<title>Angāra — Indian Dining in Goa</title>
+<meta name="description" content="Discover six Indian dishes, explore the Angāra dining room in 3D and try a virtual table reservation. A restaurant concept by HUSH Studio.">
+<link rel="preload" as="image" href="img/murgh.webp">
+<link rel="preload" as="font" href="fonts/BarlowCondensed_700Bold.woff" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="flame.svg" type="image/svg+xml">
+<script type="module" src="app.js"></script>
+<link rel="stylesheet" href="experience.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="fire" viewBox="0 0 48 50"><path d="M24 1c5 12 14 15 12 28 4-3 6-7 6-11 9 16-3 28-18 30C8 46-3 34 6 18c0 4 2 8 6 11C10 16 19 13 24 1Z"/><path d="M24 15c1 8 9 12 7 20 4-1 7-3 10-7-2 8-8 14-17 17C15 42 9 36 7 28c3 4 6 6 10 7-2-8 6-12 7-20Z"/><path fill="currentColor" stroke="none" d="M24 26c0 5 10 9 0 17-10-8 0-12 0-17Z"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17h1m3 0h1"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M4 21c2-6 6-9 12-13M6 17C3 10 7 5 21 3c-1 12-4 18-14 15m4-6 .4-3m-1.5 4.5 5-.5"/></symbol>
+<symbol id="pepper" viewBox="0 0 24 24"><path d="M2 20C9 17 10 11 12 7Q14 4 18 7C23 12 14 21 2 20Z" fill="currentColor"/><path d="M17 6Q17 2 21 2" stroke-width="2.1"/><path d="M12 8Q16 7.5 18.7 12" stroke="var(--pepper-bg,#882514)"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 1.5 22 7v10l-10 5.5L2 17V7L12 1.5Zm0 21V12L2 7m10 5 10-5M7 4.5l10 5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L21 6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="planIcon" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 13h7V3m0 14v4m0-12h4m4 0h3m-5 6v6"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="M3 21h18M5 20V8l7-5 7 5v12M10 20v-6h4v6M8.5 9v1m3.5-1v1m3.5-1v1"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6M7 10h6m-3 3V7"/></symbol>
+<symbol id="show" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="dine" viewBox="0 0 24 24"><path d="M3 18h18M1 21h22M4 18a8 8 0 0 1 16 0M12 10V6m-2 0h4"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+</svg>
+<header id="head">
+ <a href="#menu" class="brand" aria-label="Angāra home"><svg><use href="#fire"/></svg>ANGĀRA</a>
+ <nav id="nav" aria-label="Main"><a href="#menu" aria-current="location">Menu</a><a href="#restaurant">Restaurant</a><a href="#location">Location</a><a href="#story">Our Story</a><a href="#faq">FAQ</a></nav>
+ <button class="pill reserve" data-book><svg><use href="#calendar"/></svg>Reserve a Table</button>
+ <button class="navtoggle" aria-label="Toggle menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main>
+<section id="menu" aria-label="Signature dishes" aria-roledescription="carousel">
+ <div class="back"></div><div id="dust" aria-hidden="true"></div>
+ <div class="stage">
+  <h1 id="name" aria-live="polite">Butter Chicken</h1>
+  <div id="plates"></div>
+  <div id="spices" aria-hidden="true"></div>
+  <div id="detail" hidden></div>
+ </div>
+ <div class="dishbar">
+  <div id="aboutDish"></div>
+  <button id="inspect" class="pill"><svg><use href="#leaf"/></svg>View Ingredients</button>
+  <div class="pager">
+    <button class="round" id="prev" aria-label="Previous dish"><svg class="reverse"><use href="#right"/></svg></button>
+    <div class="count"><strong id="current">01</strong><i><span></span></i>06</div>
+    <button class="round" id="next" aria-label="Next dish"><svg><use href="#right"/></svg></button>
+  </div>
+ </div>
+ <a href="#restaurant" class="scroll"><span class="mouse"></span>Scroll to explore</a>
+</section>
+<section id="restaurant" aria-label="Explore our restaurant">
+ <div id="vista">
+  <img src="img/building.webp" alt="The three levels of Angāra above the terracotta roofs of Panjim at sunset" loading="lazy">
+  <div id="facade" role="group" aria-label="Choose a restaurant floor">
+   <span id="beam"><b id="beamNumber"></b></span>
+   <button data-level="2" aria-label="Open rooftop floor plan"></button>
+   <button data-level="1" aria-label="Open first floor plan"></button>
+   <button data-level="0" aria-label="Open ground floor plan"></button>
+  </div>
+ </div>
+ <div class="houseIntro">
+  <span class="eyebrow"><svg><use href="#pin"/></svg>Fontainhas, Goa</span>
+  <h2>Step <br>inside<br><em>Angāra</em></h2>
+  <button class="pill outline" data-guide><svg><use href="#play"/></svg>Play guided tour</button>
+ </div>
+ <div class="floorPanel">
+  <div class="levelLine"><div><small>Selected floor</small><strong id="number">G</strong></div><div class="pair"><button class="round" aria-label="Floor up" data-shift="1"><svg><use href="#right"/></svg></button><button class="round" aria-label="Floor down" data-shift="-1"><svg><use href="#right"/></svg></button></div></div>
+  <div id="floorDetails" aria-live="polite"></div>
+  <button id="enter" class="pill"><svg><use href="#planIcon"/></svg>View floor plan</button>
+ </div>
+ <div class="houseFoot"><span><span class="mouse"></span> Select a floor on the building</span><button class="allLevels" id="allLevels">All floors <svg><use href="#house"/></svg></button></div>
+</section><section id="location">
+ <div class="locator">
+  <div class="stops">
+   <span class="eyebrow"><svg><use href="#pin"/></svg>Angāra in Goa</span>
+   <h2>Find us in<br><em>Panjim</em></h2>
+   <div id="areas" role="group" aria-label="Postcard category"><button aria-pressed="true">Our address</button><button aria-pressed="false">Nearby</button></div>
+   <div id="outlets" role="group" aria-label="Choose a postcard"></div>
+   <p class="visitHours"><svg><use href="#clock"/></svg> Open daily · Noon to 11 pm IST</p>
+  </div>
+  <div class="trip">
+   <svg class="trail" viewBox="0 0 600 560" aria-hidden="true"><path d="M-35 350C110 154-28 118 21 353s210-88 88-139S2 22 201 61s400 188 402 42c2-120-173-32-67 14s200 460-122 402S123 466 95 545" stroke-width="2" stroke-dasharray="7 10"/></svg>
+   <div id="postcard" aria-live="polite"></div>
+   <div class="stamp"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><path id="stampRing" d="M75 75m-54 0a54 54 0 1 1 108 0a54 54 0 1 1-108 0Z"/></defs><text fill="currentColor" stroke="none" font-size="14" letter-spacing="2" font-weight="700"><textPath href="#stampRing" textLength="332">ANGĀRA  ✳  GOA  ✳  ANGĀRA  ✳  GOA  ✳  </textPath></text><circle cx="75" cy="75" r="72"/><circle cx="75" cy="75" r="46"/></svg><svg class="stampPin"><use href="#pin"/></svg></div>
+  </div>
+ </div>
+</section>
+<section id="story">
+ <div class="storyTitle"><span class="eyebrow">Our story</span><h2>It starts with<br><em>an ember.</em></h2>
+ <button class="pill outline" data-guide><svg><use href="#play"/></svg>Tour the house</button></div>
+ <div class="chapters">
+  <article><img loading="lazy" alt="Chicken tikka lifted from the fire" src="img/story.webp"><h3>The last coal</h3><p>Angāra means a glowing coal. When the last skewers come out of the tandoor, there’s still enough heat to keep a pot of black dal simmering through the night.</p></article>
+  <article><img loading="lazy" alt="Dining chairs gathered around a long table" src="img/loft.webp"><h3>One more chair</h3><p>Our idea for this house in Fontainhas began with the family table. There’s room for a birthday feast upstairs, a quiet dinner on the veranda and a quick dosa downstairs.</p></article>
+  <article><img loading="lazy" alt="A candlelit rooftop in Panjim" src="img/roof.webp"><h3>Above the tiled roofs</h3><p>At dusk, the river takes on the colour of the sky. Take your dessert upstairs and watch the lights come on over Panjim.</p><a class="pill outline" href="#menu">Explore the menu</a></article>
+ </div>
+</section><section id="faq">
+ <div><span class="eyebrow">Before your visit</span><h2>Good to<br><em>know</em></h2>
+ <button class="pill" id="manage">My Reservations</button></div>
+ <div id="questions">
+ <details><summary>Is Angāra a real restaurant?</summary><p>Angāra is an interactive restaurant concept by HUSH Studio. The address, menu, prices, opening hours and room views are illustrative. Bookings are simulations on this device.</p></details>
+ <details id="bookings"><summary>Can I choose my table?</summary><p>Yes. Choose a floor on the building, open a room in its cutaway and tap a table. The ground floor also has a rotatable 3D view. You can also use Reserve a Table. Choose a date, arrival time and party size to see availability. Each sitting lasts 90 minutes, with arrivals every half hour from noon to 9:30 pm IST.</p></details>
+ <details id="diet"><summary>Which dishes are vegetarian?</summary><p>Paneer Tikka, Dal Makhani, Masala Dosa and Gulab Jamun are vegetarian. The ingredient views highlight six ingredients per dish. They are not full allergen lists. In a working kitchen, ask the team about allergies and cross-contact before ordering.</p></details>
+ <details id="payments"><summary>Payment, cancellation &amp; refunds</summary><p>Try a simulated ₹500 table deposit by UPI or card, or choose to pay at the restaurant. The demo collects no payment details or money. Cancel from My Reservations to release the table immediately. There is no real charge to refund.</p></details>
+ <details id="privacy"><summary>Privacy &amp; local storage</summary><p>This demo stores the table, time, guest count, booking reference and simulated payment choice in this browser. No name, phone number or banking details are required. Cancel a booking to remove it or clear site data to erase all demo reservations. Opening the map takes you to Google Maps.</p></details>
+ <details id="terms"><summary>Terms of use</summary><p>Use this website to preview a dining experience. A confirmation applies only to this simulation. It does not secure a table, purchase food or guarantee availability at any venue. The illustration represents a neighbourhood, not a route to a business.</p></details>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="footer-grid">
+ <div><a class="brand" href="#menu"><svg><use href="#fire"/></svg>ANGĀRA</a><p>Fontainhas, Panjim, Goa<br>Daily · Noon to 11 pm IST</p></div>
+ <div><strong>Explore</strong><a href="#menu">Signature dishes</a><a href="#restaurant">The restaurant</a><a href="#location">Find us</a><a href="#story">Our story</a></div>
+ <div><strong>Visit</strong><button data-guide>Guided tour</button><button data-book>Reserve a table</button><button data-history>My reservations</button><a href="#faq">Guest FAQs</a></div>
+ <div><strong>Guest policies</strong><button data-policy="bookings">Reservations</button><button data-policy="payments">Cancellations &amp; refunds</button><button data-policy="diet">Dietary information</button><button data-policy="privacy">Privacy &amp; storage</button></div>
+ </div>
+ <div class="credit"><span>Restaurant concept by <a href="https://hushstudio-web.github.io/HushStudioSample/" target="_blank" rel="noopener">HUSH Studio</a> · Demo bookings only</span><div><button data-policy="privacy">Privacy</button><button data-policy="payments">Refunds</button><button data-policy="terms">Terms</button></div></div>
+</footer>
+<dialog id="sheet" aria-labelledby="sheetTitle"><button class="round" aria-label="Close information" data-close><svg><use href="#close"/></svg></button><div id="sheetBody"></div></dialog>
+<dialog id="tour" aria-label="Explore Angāra">
+ <div id="overview">
+  <div id="planFrame"><div id="cutaway"><img id="floorImage" alt=""><div id="points"></div></div>
+    <p class="mapHint"><svg><use href="#pin"/></svg>Select a room to step inside</p>
+  </div>
+  <div class="planDetails">
+   <div><span class="eyebrow" id="planLevel"></span><h2 id="planTitle"></h2><p id="planMeta"></p></div>
+   <div id="roomList"></div>
+   <button class="pill" id="startGuide"><svg><use href="#play"/></svg>Play guided tour</button>
+  </div>
+ </div>
+ <div id="space" hidden><div id="roomPic"><img alt="" draggable="false"><div id="hooks"></div></div><div id="plan" hidden></div></div>
+ <div class="tourBar">
+  <button class="pill outline" id="backView"></button>
+  <div class="levelPicker"><button aria-label="Previous floor" data-shift="-1">−</button><button id="chooseLevel"></button><button aria-label="Next floor" data-shift="1">+</button></div>
+  <div class="tourActions"><button class="round" id="full" aria-label="Toggle fullscreen"><svg><use href="#expand"/></svg></button>
+  <button class="round" aria-label="Exit tour" data-close><svg><use href="#close"/></svg></button></div>
+ </div>
+ <div class="tourTitle"><span class="eyebrow" id="roomMeta"></span><h2 id="roomTitle"></h2><p id="tips"></p></div>
+ <button id="tourBook" class="pill" data-book><svg><use href="#calendar"/></svg>Reserve a Table</button>
+ <div id="planTools"><button class="round" aria-label="Hide controls" id="clean"><svg><use href="#show"/></svg></button><button class="round" aria-label="Zoom in" data-zoom="0">+</button><button class="round" aria-label="Zoom out" data-zoom="1">−</button><button class="round" aria-label="Reset viewpoint" data-zoom="2">⟲</button></div>
+ <div class="dock"><button class="round" id="autoplay" aria-label="Play guided tour"></button>
+ <button class="round" id="lastRoom" aria-label="Previous room"><svg class="reverse"><use href="#right"/></svg></button>
+ <nav id="spaces" aria-label="Room views"></nav>
+ <button class="round" id="nextRoom" aria-label="Next room"><svg><use href="#right"/></svg></button></div>
+ <div id="progress"></div>
+</dialog>
+<dialog id="booking" aria-labelledby="bookingTitle"><button class="round dismiss" aria-label="Close reservation" data-close><svg><use href="#close"/></svg></button><div id="bookPage"></div></dialog>
+</body></html>

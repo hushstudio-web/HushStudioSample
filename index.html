@@ -124,6 +124,14 @@ footer p{margin-bottom:12px}
 .tarvoti figure{position:absolute;inset:0;aspect-ratio:auto;background:#a5deea}
 .tarvoti figure img{object-position:50% 50%}
 @media(min-width:761px){.tarvoti .artlink{min-height:clamp(240px,26vw,415px)}}
+#angara{scroll-margin-top:24px}
+.angara .artlink{width:100%;aspect-ratio:16/9;align-self:center}
+.angara figure{position:absolute;inset:0;aspect-ratio:auto;background:#8e1d08 url('angara/img/ember.webp') center/cover}
+.angara figure img{position:absolute;inset:0}
+.angara .dish{object-fit:contain;width:90%;height:88%;margin:auto;filter:drop-shadow(0 13px 10px #29020075)}
+.angara .interior{opacity:0}
+@media(hover:hover){.angara .artlink:hover .interior{opacity:1}}
+@media(prefers-reduced-motion:no-preference){.angara .interior{transition:opacity .5s ease,transform .7s ease}}
 #aurelis{scroll-margin-top:24px}
 .aurelis .artlink{width:100%;aspect-ratio:16/9;align-self:center}
 .aurelis figure{position:absolute;inset:0;aspect-ratio:auto;background:#243750}
@@ -151,7 +159,7 @@ footer p{margin-bottom:12px}
   </div>
 </details>
 <div class="pick">
-<p>Choose one of eleven live demos to explore the design.</p>
+<p>Choose one of twelve live demos to explore the design.</p>
 <p class="quote" id="pricing"><a href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20my%20website%3F" target="_blank" rel="noopener noreferrer" aria-label="DM Hush Studio on WhatsApp">DM</a> or <a href="tel:+919322079425" aria-label="Call Hush Studio">call</a> for pricing and customisation.</p>
 </div>
 <section aria-label="Website samples">
@@ -198,6 +206,19 @@ footer p{margin-bottom:12px}
   <div class="actions">
     <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20Ocean%20Crest%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about Ocean Crest"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
     <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about Ocean Crest"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
+  </div>
+</article>
+<article class="spotlight angara" id="angara">
+  <a class="artlink" href="./angara/" tabindex="-1" aria-label="Open Angāra demo">
+    <figure>
+      <img loading="lazy" class="dish" src="angara/img/murgh.webp" alt="Angāra’s butter chicken with cream and fresh coriander in a copper serving bowl">
+      <img loading="lazy" class="interior" src="angara/img/room.webp" alt="">
+    </figure>
+  </a>
+  <a class="description" href="./angara/"><div><span>Premium · Restaurant concept</span></div><h2>Angāra</h2><p>Tap six Indian dishes to see their ingredients, tour three floors of a Goan restaurant and try booking one of ten tables. Choose a time to see when each table opens up.</p></a>
+  <div class="actions">
+    <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20Ang%C4%81ra%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about Angāra"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
+    <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about Angāra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
   </div>
 </article>
 <article class="spotlight aurelis" id="aurelis">
