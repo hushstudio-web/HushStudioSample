@@ -121,24 +121,22 @@
   size();treeLights();sync()
 })();
 
-/* Both controls share one audio element. An explicit off choice survives reloads. */
+/* Sound starts enabled on each page load, even when playback needs a gesture. */
 (()=>{
   'use strict';
   const song=document.getElementById('music');
   const sound=document.getElementById('sound');
   const control=document.getElementById('song-toggle');
-  const setting='hush.winter.sound';
   const title='Rockin’ Around the Christmas Tree by Brenda Lee';
-  let off=false, waiting=false, attempt=0;
-  try{off=localStorage.getItem(setting)==='off'}catch{}
+  let enabled=true, waiting=false, attempt=0;
   song.volume=.25;
   function render(){
-    const on=!song.paused&&!off&&!song.error;
-    sound.setAttribute('aria-pressed',String(on));
-    sound.title=on?'Turn sound off':'Turn sound on';
-    sound.querySelector('span').textContent=on?'Sound on':'Sound off';
-    control.setAttribute('aria-label',(on?'Pause ':'Play ')+title);
-    control.classList.toggle('sounding',on)
+    const playing=enabled&&!song.paused&&!song.error;
+    sound.setAttribute('aria-pressed',String(enabled));
+    sound.title=enabled?'Turn sound off':'Turn sound on';
+    sound.querySelector('span').textContent=enabled?'Sound on':'Sound off';
+    control.setAttribute('aria-label',(playing?'Pause ':'Play ')+title);
+    control.classList.toggle('sounding',playing)
   }
   async function play(){
     const id=++attempt;
@@ -146,28 +144,29 @@
     try{
       await song.play()
     }catch(error){
-      if(id!==attempt||off)return;
+      if(id!==attempt||!enabled)return;
       waiting=error.name==='NotAllowedError'
     }
     if(id===attempt)render()
   }
-  function toggle(){
-    off=!song.paused;
-    try{localStorage.setItem(setting,off?'off':'on')}catch{}
-    if(off){
+  function setSound(on){
+    enabled=on;
+    if(enabled){
+      play()
+    }else{
       ++attempt;
       waiting=false;
-      song.pause();
-      render()
-    }else play()
+      song.pause()
+    }
+    render()
   }
   function onInteraction(e){
-    if(!waiting||off||!e.isTrusted||sound.contains(e.target)||control.contains(e.target))return;
+    if(!waiting||!enabled||!e.isTrusted||sound.contains(e.target)||control.contains(e.target))return;
     if(e.type==='keydown'&&(e.repeat||e.altKey||e.metaKey||e.ctrlKey||['Shift','Escape','Tab'].includes(e.key)))return;
     play()
   }
-  sound.addEventListener('click',toggle);
-  control.addEventListener('click',toggle);
+  sound.addEventListener('click',()=>setSound(!enabled));
+  control.addEventListener('click',()=>setSound(song.paused));
   for(const event of ['play','playing','pause','error'])song.addEventListener(event,render);
   // Only retry a browser-blocked start on a real interaction, never after muting.
   document.addEventListener('click',onInteraction,true);
@@ -178,6 +177,5 @@
     }).observe(sound.closest('header'))
   }
   sound.hidden=control.hidden=false;
-  render();
-  if(!off)play()
+  setSound(true)
 })();
