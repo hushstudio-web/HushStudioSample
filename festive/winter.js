@@ -120,3 +120,77 @@
   motion.addEventListener('change',()=>{enabled=!motion.matches;sync()});
   size();treeLights();sync()
 })();
+
+;(()=>{
+  'use strict';
+  const launch=document.getElementById('song-toggle');
+  const panel=document.getElementById('music');
+  const close=document.getElementById('music-close');
+  const stream=panel.querySelector('.stream');
+  const track='2EjXfH91m7f8HiJN1yQg97';
+  const playLabel=launch.getAttribute('aria-label');
+  let apiPromise,controller;
+  function spotify(){
+    if(!apiPromise)apiPromise=new Promise(resolve=>{
+      const script=document.createElement('script');
+      const fallback=setTimeout(()=>resolve(null),4500);
+      window.onSpotifyIframeApiReady=api=>{clearTimeout(fallback);resolve(api)};
+      script.onerror=()=>{clearTimeout(fallback);resolve(null)};
+      script.src='https://open.spotify.com/embed/iframe-api/v1';
+      document.head.append(script)
+    });
+    return apiPromise
+  }
+  function manualPlayer(){
+    const frame=document.createElement('iframe');
+    frame.title='Rockin’ Around the Christmas Tree by Brenda Lee on Spotify';
+    frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+    frame.src='https://open.spotify.com/embed/track/'+track+'?utm_source=generator&theme=0';
+    stream.replaceChildren(frame)
+  }
+  async function loadPlayer(){
+    const slot=document.createElement('div');
+    slot.textContent='Loading Spotify…';
+    stream.replaceChildren(slot);
+    const api=await spotify();
+    // The visitor may have closed or reopened the player while the script loaded.
+    if(!slot.isConnected)return;
+    if(!api){manualPlayer();return}
+    try{
+      const options={url:'https://open.spotify.com/track/'+track+'?theme=0',width:'100%',height:80};
+      api.createController(slot,options,player=>{
+        controller=player;
+        player.addListener('ready',()=>{if(controller===player)player.play()});
+        player.addListener('playback_update',e=>{
+          if(controller===player)launch.classList.toggle('sounding',!e.data.isPaused&&!e.data.isBuffering)
+        })
+      })
+    }catch{manualPlayer()}
+  }
+  function show(open){
+    panel.hidden=!open;
+    launch.setAttribute('aria-expanded',String(open));
+    launch.setAttribute('aria-label',open?'Stop music and close player':playLabel);
+    if(open){
+      loadPlayer();
+      close.focus({preventScroll:true})
+    }else{
+      controller?.destroy();
+      controller=null;
+      launch.classList.remove('sounding');
+      stream.replaceChildren();
+      launch.focus({preventScroll:true})
+    }
+  }
+  launch.setAttribute('role','button');
+  launch.setAttribute('aria-controls',panel.id);
+  launch.setAttribute('aria-expanded','false');
+  launch.addEventListener('click',e=>{e.preventDefault();show(panel.hidden)});
+  launch.addEventListener('keydown',e=>{
+    if(e.key===' '){e.preventDefault();if(!e.repeat)launch.click()}
+  });
+  close.addEventListener('click',()=>show(false));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!panel.hidden)show(false)
+  })
+})();
