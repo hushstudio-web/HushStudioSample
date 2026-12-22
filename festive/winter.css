@@ -11,14 +11,14 @@ body{max-width:none;padding:0;background:var(--paper);color:var(--ivory);isolati
 .mark .symbol{display:block;width:100%;height:auto}
 .mark .cap{position:absolute;width:.99em;left:-.21em;top:-.56em;transform:rotate(-16deg);filter:drop-shadow(0 2px 2px #0003)}
 .header-actions{display:flex;gap:clamp(12px,1.9vw,34px);align-items:center}
-.winter .download,.winter button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1.2;font-family:inherit;font-size:15px;transition:background .25s,color .25s,transform .25s;cursor:pointer}
+.winter .download,.winter header button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1.2;font-family:inherit;font-size:15px;transition:background .25s,color .25s,transform .25s;cursor:pointer}
 .winter .download{padding:12px 20px;background:#fffbef;color:#10362b;border:0;border-radius:60px;box-shadow:0 3px 13px #061a1a35}
 .winter .download:hover{background:var(--gold);transform:translateY(-2px)}
-.winter button{background:none;border:0;color:inherit;padding:4px}
-.winter button[hidden]{display:none}
-.winter button span{font-size:14px;letter-spacing:0;text-transform:none;color:inherit;text-shadow:0 1px 5px #032219}
-.winter button svg{width:24px;height:24px;color:var(--gold);transition:transform .45s}
-.winter button:hover svg{transform:rotate(60deg)}
+.winter header button{background:none;border:0;color:inherit;padding:4px}
+.winter header button[hidden]{display:none}
+.winter header button span{font-size:14px;letter-spacing:0;text-transform:none;color:inherit;text-shadow:0 1px 5px #032219}
+.winter header button svg{width:24px;height:24px;color:var(--gold);transition:transform .45s}
+#motion:hover svg{transform:rotate(60deg)}
 #motion[aria-pressed=false] svg{color:var(--ivory)}
 #motion[aria-pressed=false]{opacity:.78}
 .winter :focus-visible,.support summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
@@ -57,7 +57,7 @@ body{overflow-x:clip}
  .support .gift{width:37px}
  .support summary{gap:16px}
  .support .more{font-size:14px}
- .winter button span{font-size:13px}
+ .winter header button span{font-size:13px}
 }
 @media(max-width:930px) and (min-width:661px){
  .winter{height:370px}
@@ -86,9 +86,9 @@ body{overflow-x:clip}
  .winter strong{font-size:clamp(18px,4.9vw,24px);gap:8px}
  .winter .download{white-space:nowrap;min-height:38px;font-size:13px;gap:7px;padding:9px 13px}
  .winter .download svg{display:block;width:16px;height:16px}
- .winter button{min-width:40px;min-height:42px;padding:5px}
- .winter button svg{height:24px;width:24px}
- .winter button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .winter header button{min-width:40px;min-height:42px;padding:5px}
+ .winter header button svg{height:24px;width:24px}
+ .winter header button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .header-actions{gap:6px}
  .intro{top:29%;text-align:center}
  .intro h1{font-size:clamp(43px,11vw,63px);line-height:1;margin:.18em auto 0}
@@ -188,53 +188,48 @@ footer{border-color:#d6b87f75}
 @media(max-width:355px){
  .winter strong{font-size:16px;gap:6px}
  .winter .download{font-size:11px}
- .winter button{min-width:36px}
+ .winter header button{min-width:36px}
  .winter header{width:92%}
 }
 
-/* Visitors can start the song without loading a player on the first page view. */
+/* The speaker stays within reach as visitors scroll through the gallery. */
+.winter{z-index:1}
+#sound{min-width:108px}
+#sound[aria-pressed=true] .quiet,#sound[aria-pressed=false] .audible,
+#song-toggle.sounding .quiet,#song-toggle:not(.sounding) .audible{display:none}
+#sound[aria-pressed=false] svg{color:var(--ivory)}
+#sound:hover,#sound:focus-visible{color:var(--gold)}
+#sound.docked{
+ position:fixed;right:clamp(6px,1.8vw,34px);top:max(12px,env(safe-area-inset-top));
+ width:44px;min-width:0;height:44px;background:#042920f5;border-radius:50%;
+ border:1px solid #f4d495ad;box-shadow:0 3px 12px #0014124d
+}
+#sound.docked span{display:none}
 .song{position:absolute;inset:auto 0 clamp(20px,2.3vw,51px);width:var(--page);margin:auto}
 #song-toggle{
  display:inline-flex;align-items:center;gap:12px;max-width:100%;vertical-align:bottom;
  padding:7px 17px 7px 8px;border:1px solid #f6db997a;border-radius:50px;
+ font-family:inherit;text-align:left;cursor:pointer;
  background:#03261ee8;box-shadow:0 4px 18px #01150d38;color:var(--gold);
- transition:background .2s,border-color .2s
+ transition:background .25s,border-color .25s
 }
-#song-toggle:is(:hover,:focus-visible,[aria-expanded=true]){background:#073a2e;border-color:var(--gold)}
+#song-toggle[hidden]{display:none}
+#song-toggle:is(:hover,:focus-visible,.sounding){background:#073a2e;border-color:var(--gold)}
 #song-toggle span{font-size:14px;line-height:1.24;letter-spacing:-.012em;color:var(--ivory);text-transform:none}
 #song-toggle small{display:block;font-size:12px;font-weight:400;text-transform:none;color:var(--gold);letter-spacing:.025em;margin-top:2px}
 .play-disc{flex:none;width:36px;height:36px}
 .waves{width:26px;margin-left:6px}
-#music{
- position:fixed;z-index:1001;bottom:max(14px,env(safe-area-inset-bottom));right:clamp(10px,1.6vw,30px);
- width:min(386px,calc(100% - 20px));padding:0 8px 8px;border-radius:17px;
- background:#043126;border:1px solid #d3b370;box-shadow:0 8px 36px #0007;
- max-height:calc(100dvh - 20px);overflow:auto
-}
-.providers{display:flex;align-items:center;gap:4px;min-height:48px}
-.providers :is(a,button){
- display:flex;align-items:center;justify-content:center;gap:4px;
- color:var(--ivory);font:700 14px DM,Arial,sans-serif;cursor:pointer;
- min-height:40px;border:none;border-radius:10px;padding:0 10px;background:transparent
-}
-.providers :is(a,button):hover{color:var(--gold)}
-.providers :focus-visible{outline:2px solid var(--gold)}
-#music-close{margin-left:auto;width:40px;padding:0}
-#music-close:hover{background:#8d1a31;color:white}
-.stream iframe{display:block;border:0;width:100%;background:#111;height:80px;border-radius:10px}
-.stream{min-height:80px;display:grid;place-items:center;font-size:14px;color:var(--gold)}
-#song-toggle[aria-expanded=true] .play-disc path{display:none}
-#song-toggle[aria-expanded=true] .play-disc .stop{display:block}
-#song-toggle .play-disc .stop{display:none}
 @media(prefers-reduced-motion:no-preference){
  #song-toggle.sounding .waves{animation:waves .65s ease-in-out infinite alternate}
  @keyframes waves{from{transform:scaleY(.55)}to{transform:scaleY(1.12)}}
 }
-@media(min-width:661px) and (max-width:1118px){
- .song{bottom:20px}
- .intro{top:50%}
+@media(min-width:661px){.intro{top:50%}}
+@media(min-width:661px) and (max-width:1118px){.song{bottom:20px}}
+@media(max-width:850px){
+ .winter header button span{display:none}
+ #sound,#motion{min-width:40px}
+ .header-actions{gap:6px}
 }
-@media(min-width:1119px){.intro{top:50%}}
 @media(max-width:760px){
  #song-toggle{gap:9px;padding:6px 14px 6px 7px}
  #song-toggle span{font-size:13px}
@@ -243,12 +238,16 @@ footer{border-color:#d6b87f75}
 }
 @media(max-width:660px){
  .song{width:94%;bottom:16px;display:flex;justify-content:center}
- #music{right:50%;transform:translateX(50%)}
+ #sound.docked{right:5px;width:40px;height:40px;min-height:40px}
+}
+@media(max-width:445px){
+ .winter .download b{display:none}
+ .winter .download svg{display:block}
+ .header-actions{gap:3px}
 }
 @media(max-width:355px){
  .waves{display:none}
- .providers{gap:1px}
- .providers :is(a,button){padding-inline:7px}
+ #sound,#motion{min-width:36px}
  #song-toggle span{font-size:12px}
 }
-@media print{.song,#music{display:none}}
+@media print{.song,#sound{display:none}}

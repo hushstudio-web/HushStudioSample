@@ -121,76 +121,63 @@
   size();treeLights();sync()
 })();
 
-;(()=>{
+/* Both controls share one audio element. An explicit off choice survives reloads. */
+(()=>{
   'use strict';
-  const launch=document.getElementById('song-toggle');
-  const panel=document.getElementById('music');
-  const close=document.getElementById('music-close');
-  const stream=panel.querySelector('.stream');
-  const track='2EjXfH91m7f8HiJN1yQg97';
-  const playLabel=launch.getAttribute('aria-label');
-  let apiPromise,controller;
-  function spotify(){
-    if(!apiPromise)apiPromise=new Promise(resolve=>{
-      const script=document.createElement('script');
-      const fallback=setTimeout(()=>resolve(null),4500);
-      window.onSpotifyIframeApiReady=api=>{clearTimeout(fallback);resolve(api)};
-      script.onerror=()=>{clearTimeout(fallback);resolve(null)};
-      script.src='https://open.spotify.com/embed/iframe-api/v1';
-      document.head.append(script)
-    });
-    return apiPromise
+  const song=document.getElementById('music');
+  const sound=document.getElementById('sound');
+  const control=document.getElementById('song-toggle');
+  const setting='hush.winter.sound';
+  const title='Rockin’ Around the Christmas Tree by Brenda Lee';
+  let off=false, waiting=false, attempt=0;
+  try{off=localStorage.getItem(setting)==='off'}catch{}
+  song.volume=.25;
+  function render(){
+    const on=!song.paused&&!off&&!song.error;
+    sound.setAttribute('aria-pressed',String(on));
+    sound.title=on?'Turn sound off':'Turn sound on';
+    sound.querySelector('span').textContent=on?'Sound on':'Sound off';
+    control.setAttribute('aria-label',(on?'Pause ':'Play ')+title);
+    control.classList.toggle('sounding',on)
   }
-  function manualPlayer(){
-    const frame=document.createElement('iframe');
-    frame.title='Rockin’ Around the Christmas Tree by Brenda Lee on Spotify';
-    frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
-    frame.src='https://open.spotify.com/embed/track/'+track+'?utm_source=generator&theme=0';
-    stream.replaceChildren(frame)
-  }
-  async function loadPlayer(){
-    const slot=document.createElement('div');
-    slot.textContent='Loading Spotify…';
-    stream.replaceChildren(slot);
-    const api=await spotify();
-    // The visitor may have closed or reopened the player while the script loaded.
-    if(!slot.isConnected)return;
-    if(!api){manualPlayer();return}
+  async function play(){
+    const id=++attempt;
+    waiting=false;
     try{
-      const options={url:'https://open.spotify.com/track/'+track+'?theme=0',width:'100%',height:80};
-      api.createController(slot,options,player=>{
-        controller=player;
-        player.addListener('ready',()=>{if(controller===player)player.play()});
-        player.addListener('playback_update',e=>{
-          if(controller===player)launch.classList.toggle('sounding',!e.data.isPaused&&!e.data.isBuffering)
-        })
-      })
-    }catch{manualPlayer()}
-  }
-  function show(open){
-    panel.hidden=!open;
-    launch.setAttribute('aria-expanded',String(open));
-    launch.setAttribute('aria-label',open?'Stop music and close player':playLabel);
-    if(open){
-      loadPlayer();
-      close.focus({preventScroll:true})
-    }else{
-      controller?.destroy();
-      controller=null;
-      launch.classList.remove('sounding');
-      stream.replaceChildren();
-      launch.focus({preventScroll:true})
+      await song.play()
+    }catch(error){
+      if(id!==attempt||off)return;
+      waiting=error.name==='NotAllowedError'
     }
+    if(id===attempt)render()
   }
-  launch.setAttribute('role','button');
-  launch.setAttribute('aria-controls',panel.id);
-  launch.setAttribute('aria-expanded','false');
-  launch.addEventListener('click',e=>{e.preventDefault();show(panel.hidden)});
-  launch.addEventListener('keydown',e=>{
-    if(e.key===' '){e.preventDefault();if(!e.repeat)launch.click()}
-  });
-  close.addEventListener('click',()=>show(false));
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!panel.hidden)show(false)
-  })
+  function toggle(){
+    off=!song.paused;
+    try{localStorage.setItem(setting,off?'off':'on')}catch{}
+    if(off){
+      ++attempt;
+      waiting=false;
+      song.pause();
+      render()
+    }else play()
+  }
+  function onInteraction(e){
+    if(!waiting||off||!e.isTrusted||sound.contains(e.target)||control.contains(e.target))return;
+    if(e.type==='keydown'&&(e.repeat||e.altKey||e.metaKey||e.ctrlKey||['Shift','Escape','Tab'].includes(e.key)))return;
+    play()
+  }
+  sound.addEventListener('click',toggle);
+  control.addEventListener('click',toggle);
+  for(const event of ['play','playing','pause','error'])song.addEventListener(event,render);
+  // Only retry a browser-blocked start on a real interaction, never after muting.
+  document.addEventListener('click',onInteraction,true);
+  document.addEventListener('keydown',onInteraction,true);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      sound.classList.toggle('docked',!entry.isIntersecting)
+    }).observe(sound.closest('header'))
+  }
+  sound.hidden=control.hidden=false;
+  render();
+  if(!off)play()
 })();
