@@ -104,13 +104,21 @@ footer p{margin-bottom:12px}
 .bean-bun .ice{left:35%;top:23%;width:13%;height:15%;rotate:-12deg}
 .bean-bun .brew{right:10%;top:7%;width:44%;height:79%;rotate:10deg}
 .bean-bun .smash{left:5%;bottom:7%;width:61%;height:52%;rotate:-5deg}
-@media(min-width:1250px){section{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:1.7vw}article:not(.spotlight) h2{font-size:clamp(1.5rem,1.98vw,1.96rem)}}
-@media(min-width:761px) and (max-width:1249px){
-  section{grid-template-columns:repeat(6,minmax(0,1fr));gap:38px 2.4vw}
+@media(min-width:761px){
+  section{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(34px,3vw,52px) 2.4vw}
   article:not(.spotlight){grid-column:span 2}
-  article:nth-child(4),article:nth-child(5){grid-column:span 3}
-  article:nth-child(4) figure,article:nth-child(5) figure{aspect-ratio:1.9}
+  article.pair{grid-column:span 3}
+  article:not(.spotlight) figure{aspect-ratio:1.65}
+  article.pair figure{aspect-ratio:2}
   article:not(.spotlight) h2{font-size:clamp(1.55rem,2.55vw,2.15rem)}
+}
+.lead .artlink{position:relative;display:block;flex:none}
+.lead .artlink figure{aspect-ratio:auto}
+.lead .description{flex:1}
+.lead .description span{text-wrap:balance}
+@media(min-width:761px) and (max-width:1079px){
+ .lead .description span{font-size:12px;letter-spacing:.075em}
+ .lead .description div{min-height:36px;align-items:flex-start}
 }
 #wankhede{scroll-margin-top:24px}
 .wankhede figure{position:absolute;inset:0;aspect-ratio:auto;background:#07142b}
@@ -148,8 +156,8 @@ footer p{margin-bottom:12px}
 @media(prefers-reduced-motion:no-preference){.veranda .interior{transition:opacity .5s ease,transform .7s ease}}
 </style>
 <meta name="theme-color" content="#062e24">
-<link rel="stylesheet" href="festive/winter.css?v=4">
-<script defer src="festive/winter.js?v=5"></script>
+<link rel="stylesheet" href="festive/winter.css?v=6">
+<script defer src="festive/winter.js?v=6"></script>
 </head>
 <body>
 <div class="winter" id="top">
@@ -178,12 +186,87 @@ footer p{margin-bottom:12px}
         <path class="quiet" d="M16 12v16l13-8Z" fill="#093226"/>
         <path class="audible" d="M16.5 13.5v13m7-13v13" stroke="#093226" stroke-width="4" stroke-linecap="round"/>
       </svg>
-      <span>Rockin’ Around the Christmas Tree<small>Brenda Lee</small></span>
+      <span>Rockin’ Around the Christmas Tree<small>Brenda Lee<em id="music-status"></em></small></span>
       <svg class="waves" aria-hidden="true" viewBox="0 0 30 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4M9 6v12M15 2v20M21 7v10M27 10v4"/></svg>
     </button>
   </div>
 </div>
-<audio id="music" loop preload="none" src="festive/rockin-around-the-christmas-tree.m4a"></audio>
+<audio id="music" autoplay loop preload="auto" src="festive/rockin-around-the-christmas-tree.m4a"></audio>
+<script>
+/* Start as soon as the page opens. A browser may require a user gesture first. */
+(()=>{
+  'use strict';
+  const song=document.getElementById('music');
+  const sound=document.getElementById('sound');
+  const control=document.getElementById('song-toggle');
+  const status=document.getElementById('music-status');
+  const title='Rockin’ Around the Christmas Tree by Brenda Lee';
+  const prompt=matchMedia('(pointer:coarse)').matches?' · Tap to play':' · Click to play';
+  let enabled=true,waiting=false,playing=false,attempt=0;
+  song.volume=.25;
+
+  function render(){
+    const active=enabled&&playing&&!song.paused;
+    sound.setAttribute('aria-pressed',String(enabled));
+    sound.title=enabled?'Turn sound off':'Turn sound on';
+    sound.querySelector('span').textContent=enabled?'Sound on':'Sound off';
+    control.setAttribute('aria-label',(active?'Pause ':'Play ')+title);
+    control.classList.toggle('sounding',active);
+    status.textContent=song.error?' · Retry':enabled&&waiting?prompt:''
+  }
+  async function play(){
+    const id=++attempt;
+    waiting=false;
+    try{
+      await song.play()
+    }catch{
+      if(id!==attempt||!enabled)return;
+      waiting=song.paused&&!song.error;
+      render()
+    }
+  }
+  function setSound(on){
+    enabled=on;
+    song.autoplay=on;
+    if(on){
+      if(song.error)song.load();
+      play()
+    }else{
+      ++attempt;
+      playing=waiting=false;
+      song.pause()
+    }
+    render()
+  }
+  function onInteraction(e){
+    if(!enabled||!waiting||!e.isTrusted||sound.contains(e.target)||control.contains(e.target))return;
+    if(e.type==='keydown'&&(e.repeat||e.altKey||e.metaKey||e.ctrlKey||['Shift','Escape','Tab'].includes(e.key)))return;
+    if(e.type==='pointerdown'&&(e.pointerType!=='mouse'||e.button!==0))return;
+    if(e.type==='pointerup'&&e.pointerType==='mouse')return;
+    play()
+  }
+  sound.addEventListener('click',()=>setSound(!enabled));
+  control.addEventListener('click',()=>setSound(!enabled||song.paused));
+  song.addEventListener('playing',()=>{
+    if(!enabled){song.pause();return}
+    playing=true;
+    waiting=false;
+    render()
+  });
+  song.addEventListener('pause',()=>{playing=false;render()});
+  song.addEventListener('error',()=>{playing=waiting=false;render()});
+  for(const event of ['pointerdown','pointerup','touchend','keydown','click']){
+    document.addEventListener(event,onInteraction,{capture:true,passive:true})
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      sound.classList.toggle('docked',!entry.isIntersecting)
+    }).observe(sound.closest('header'))
+  }
+  sound.hidden=control.hidden=false;
+  setSound(true)
+})();
+</script>
 <main>
 
 <details class="support">
@@ -206,68 +289,10 @@ footer p{margin-bottom:12px}
 <p class="quote" id="pricing"><a href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20my%20website%3F" target="_blank" rel="noopener noreferrer" aria-label="DM Hush Studio on WhatsApp">DM</a> or <a href="tel:+919322079425" aria-label="Call Hush Studio">call</a> for pricing and customisation.</p>
 </div>
 <section aria-label="Website samples" id="samples">
-<article>
-  <a href="./basic/"><figure class="cafe"><img src="basic/latte.webp" alt="Iced coffee in the afternoon sun"></figure><div><span>Basic</span></div><h2>Melt Coffee Club</h2><p>Browse a café menu and draft a WhatsApp message.</p></a>
-  <div class="actions">
-    <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20Melt%20Coffee%20Club%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about Melt Coffee Club"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
-    <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about Melt Coffee Club"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
-  </div>
-</article>
-<article>
-  <a href="./standard/"><figure><img src="standard/villa.webp" alt="Poolside view of a villa in Goa"></figure><div><span>Standard</span></div><h2>Casa Sol</h2><p>Tour a villa in Assagao and try the viewing request form.</p></a>
-  <div class="actions">
-    <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20Casa%20Sol%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about Casa Sol"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
-    <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about Casa Sol"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
-  </div>
-</article>
-<article id="bean-bun">
-  <a href="./bean-bun/">
-    <figure class="bean-bun">
-      <img src="bean-bun/assets/object-3.webp" class="roast" alt="">
-      <img src="bean-bun/assets/object-4.webp" class="ice" alt="">
-      <img src="bean-bun/assets/cold.webp" class="brew" alt="Bean &amp; Bun iced coffee">
-      <img src="bean-bun/assets/burger.webp" class="smash" alt="Double smash burger">
-    </figure>
-    <div><span>Standard</span></div>
-    <h2>Bean &amp; Bun</h2>
-    <p>Scroll from cold brew to smash burgers and try a demo order.</p>
-  </a>
-  <div class="actions">
-    <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20Bean%20%26%20Bun%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about Bean &amp; Bun"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
-    <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about Bean &amp; Bun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
-  </div>
-</article>
-<article>
-  <a href="./premium/"><figure class="car"><img src="premium/spin/f0.webp" alt="Red Ferrari 458 Spider"></figure><div><span>Premium</span></div><h2>VELOR</h2><p>Rotate the car, change its paint and inspect 12 parts in 3D.</p></a>
-  <div class="actions">
-    <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20VELOR%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about VELOR"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
-    <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about VELOR"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
-  </div>
-</article>
-<article>
-  <a href="./ocean-crest/"><figure><img src="ocean-crest/dusk.webp" alt="Ocean Crest in Dona Paula at sunset"></figure><div><span>Premium</span></div><h2>Ocean Crest</h2><p>Pick a floor and tour a 3D apartment concept in Dona Paula.</p></a>
-  <div class="actions">
-    <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20Ocean%20Crest%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about Ocean Crest"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
-    <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about Ocean Crest"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
-  </div>
-</article>
-<article class="spotlight angara" id="angara">
-  <a class="artlink" href="./angara/" tabindex="-1" aria-label="Open Angāra demo">
-    <figure>
-      <img loading="lazy" class="dish" src="angara/img/murgh.webp" alt="Angāra’s butter chicken with cream and fresh coriander in a copper serving bowl">
-      <img loading="lazy" class="interior" src="angara/img/room.webp" alt="">
-    </figure>
-  </a>
-  <a class="description" href="./angara/"><div><span>Premium · Restaurant concept</span></div><h2>Angāra</h2><p>Tap six Indian dishes to see their ingredients, tour three floors of a Goan restaurant and try booking one of ten tables. Choose a time to see when each table opens up.</p></a>
-  <div class="actions">
-    <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20Ang%C4%81ra%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about Angāra"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
-    <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about Angāra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
-  </div>
-</article>
-<article class="spotlight veranda" id="veranda">
+<article class="lead veranda" id="veranda">
   <a class="artlink" href="./veranda/" tabindex="-1" aria-label="Open Véranda demo">
     <figure>
-      <img loading="lazy" src="veranda/media/high.webp" alt="Aerial view of Véranda’s glass corner apartments and rooftop garden">
+      <img loading="eager" src="veranda/media/high.webp" alt="Aerial view of Véranda’s glass corner apartments and rooftop garden">
       <img loading="lazy" class="interior" src="veranda/media/salon.webp" alt="">
     </figure>
   </a>
@@ -277,10 +302,23 @@ footer p{margin-bottom:12px}
     <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about Véranda"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
   </div>
 </article>
-<article class="spotlight aurelis" id="aurelis">
+<article class="lead angara" id="angara">
+  <a class="artlink" href="./angara/" tabindex="-1" aria-label="Open Angāra demo">
+    <figure>
+      <img loading="eager" class="dish" src="angara/img/murgh.webp" alt="Angāra’s butter chicken with cream and fresh coriander in a copper serving bowl">
+      <img loading="lazy" class="interior" src="angara/img/room.webp" alt="">
+    </figure>
+  </a>
+  <a class="description" href="./angara/"><div><span>Premium · Restaurant concept</span></div><h2>Angāra</h2><p>Tap six Indian dishes to see their ingredients, tour three floors of a Goan restaurant and try booking one of ten tables. Choose a time to see when each table opens up.</p></a>
+  <div class="actions">
+    <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20Ang%C4%81ra%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about Angāra"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
+    <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about Angāra"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
+  </div>
+</article>
+<article class="lead aurelis" id="aurelis">
   <a class="artlink" href="./aurelis/" tabindex="-1" aria-label="Open Aurelis demo">
     <figure>
-      <img loading="lazy" src="aurelis/media/tower.webp" alt="Aurelis tower overlooking the bay at sunset in Dona Paula, Goa">
+      <img loading="eager" src="aurelis/media/tower.webp" alt="Aurelis tower overlooking the bay at sunset in Dona Paula, Goa">
       <img loading="lazy" class="interior" src="aurelis/media/sky.webp" alt="">
     </figure>
   </a>
@@ -348,6 +386,53 @@ footer p{margin-bottom:12px}
   <div class="actions">
     <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20TARVOTI%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about TARVOTI"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
     <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about TARVOTI"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
+  </div>
+</article>
+<div class="project-divider" aria-hidden="true"></div>
+<article class="pair">
+  <a href="./premium/"><figure class="car"><img loading="lazy" src="premium/spin/f0.webp" alt="Red Ferrari 458 Spider"></figure><div><span>Premium</span></div><h2>VELOR</h2><p>Rotate the car, change its paint and inspect 12 parts in 3D.</p></a>
+  <div class="actions">
+    <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20VELOR%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about VELOR"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
+    <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about VELOR"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
+  </div>
+</article>
+<article class="pair">
+  <a href="./ocean-crest/"><figure><img loading="lazy" src="ocean-crest/dusk.webp" alt="Ocean Crest in Dona Paula at sunset"></figure><div><span>Premium</span></div><h2>Ocean Crest</h2><p>Pick a floor and tour a 3D apartment concept in Dona Paula.</p></a>
+  <div class="actions">
+    <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20Ocean%20Crest%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about Ocean Crest"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
+    <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about Ocean Crest"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
+  </div>
+</article>
+<div class="project-divider" aria-hidden="true"></div>
+<article>
+  <a href="./standard/"><figure><img loading="lazy" src="standard/villa.webp" alt="Poolside view of a villa in Goa"></figure><div><span>Standard</span></div><h2>Casa Sol</h2><p>Tour a villa in Assagao and try the viewing request form.</p></a>
+  <div class="actions">
+    <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20Casa%20Sol%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about Casa Sol"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
+    <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about Casa Sol"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
+  </div>
+</article>
+<article id="bean-bun">
+  <a href="./bean-bun/">
+    <figure class="bean-bun">
+      <img loading="lazy" src="bean-bun/assets/object-3.webp" class="roast" alt="">
+      <img loading="lazy" src="bean-bun/assets/object-4.webp" class="ice" alt="">
+      <img loading="lazy" src="bean-bun/assets/cold.webp" class="brew" alt="Bean &amp; Bun iced coffee">
+      <img loading="lazy" src="bean-bun/assets/burger.webp" class="smash" alt="Double smash burger">
+    </figure>
+    <div><span>Standard</span></div>
+    <h2>Bean &amp; Bun</h2>
+    <p>Scroll from cold brew to smash burgers and try a demo order.</p>
+  </a>
+  <div class="actions">
+    <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20Bean%20%26%20Bun%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about Bean &amp; Bun"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
+    <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about Bean &amp; Bun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
+  </div>
+</article>
+<article>
+  <a href="./basic/"><figure class="cafe"><img loading="lazy" src="basic/latte.webp" alt="Iced coffee in the afternoon sun"></figure><div><span>Basic</span></div><h2>Melt Coffee Club</h2><p>Browse a café menu and draft a WhatsApp message.</p></a>
+  <div class="actions">
+    <a class="contact" href="https://wa.me/919322079425?text=Hi%20Hush%20Studio%2C%20could%20we%20discuss%20pricing%20and%20customisation%20for%20a%20website%20like%20Melt%20Coffee%20Club%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hush Studio about Melt Coffee Club"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.65 15.02L2 22l5.12-1.34A10 10 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 7.3c-.18-.44-.38-.45-.65-.45H8.3c-.29 0-.58.11-.83.39-.43.48-1.06 1.24-1.06 2.53s.98 2.61 1.12 2.79c.14.17 1.94 3.02 4.84 4.22 2.4 1 2.97.78 3.53.68.64-.12 1.89-.82 2.15-1.58.24-.74.24-1.38.16-1.5-.08-.13-.3-.2-.61-.35l-2.06-.98c-.29-.11-.5-.17-.71.14-.2.31-.8 1.02-.99 1.23-.17.21-.36.23-.68.08a8.2 8.2 0 0 1-2.42-1.49 8.91 8.91 0 0 1-1.65-2.04c-.17-.31-.01-.47.14-.62.3-.3.59-.68.77-1.02.1-.2.05-.38-.03-.53Z"/></svg>WhatsApp</a>
+    <a class="call" href="tel:+919322079425" aria-label="Call Hush Studio about Melt Coffee Club"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4c0 1-1 2-2 2A20 20 0 0 1 2 5c0-1 1-2 2-2Z"/></svg>Call</a>
   </div>
 </article>
 </section>

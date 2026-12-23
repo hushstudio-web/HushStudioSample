@@ -152,10 +152,11 @@ article .call:hover,article .call:focus-visible{background:#8d1a31;border-color:
 a:focus-visible,.spotlight .artlink:focus-visible{outline:2px solid var(--gold)}
 article .actions a{transition:background .22s,border-color .22s}
 figure{outline:1px solid #efc87e70;outline-offset:2px;box-shadow:0 6px 22px #0003}
+.project-divider{position:relative;grid-column:1/-1;height:0;margin-block:8px}
 .spotlight{position:relative;border-top:0;padding-top:clamp(42px,3.7vw,62px);margin-top:clamp(14px,1.1vw,23px)}
-.spotlight::before,.spotlight::after{content:"";position:absolute;top:0;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-.spotlight::before{width:100%;height:1px;background:linear-gradient(90deg,transparent,#cbac6766 16%,#fadc92a1 calc(50% - 70px),transparent calc(50% - 62px),transparent calc(50% + 62px),#fadc92a1 calc(50% + 70px),#cbac6766 84%,transparent)}
-.spotlight::after{width:125px;aspect-ratio:142/38;background:url(holly.svg) center/contain no-repeat}
+:is(.spotlight,.project-divider)::before,:is(.spotlight,.project-divider)::after{content:"";position:absolute;top:0;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+:is(.spotlight,.project-divider)::before{width:100%;height:1px;background:linear-gradient(90deg,transparent,#cbac6766 16%,#fadc92a1 calc(50% - 70px),transparent calc(50% - 62px),transparent calc(50% + 62px),#fadc92a1 calc(50% + 70px),#cbac6766 84%,transparent)}
+:is(.spotlight,.project-divider)::after{width:125px;aspect-ratio:142/38;background:url(holly.svg) center/contain no-repeat}
 #domain{border:none;padding:20px 0 40px}
 #domain h3{color:var(--gold)}
 footer{border-color:#d6b87f75}
@@ -169,7 +170,7 @@ footer{border-color:#d6b87f75}
  :root{--side:8.2vw}
  #domain{padding-top:14px}
  .spotlight{margin-top:8px;padding-top:40px}
- .spotlight::after{width:110px}
+ :is(.spotlight,.project-divider)::after{width:110px}
  .festoon{height:44px}
  .festoon i{width:6px;height:10px}
  .solstice img{height:max(49vw,194px);object-position:63% 100%}
@@ -216,6 +217,7 @@ footer{border-color:#d6b87f75}
 #song-toggle[hidden]{display:none}
 #song-toggle:is(:hover,:focus-visible,.sounding){background:#073a2e;border-color:var(--gold)}
 #song-toggle span{font-size:14px;line-height:1.24;letter-spacing:-.012em;color:var(--ivory);text-transform:none}
+#music-status{color:var(--ivory);font-weight:700;letter-spacing:0}
 #song-toggle small{display:block;font-size:12px;font-weight:400;text-transform:none;color:var(--gold);letter-spacing:.025em;margin-top:2px}
 .play-disc{flex:none;width:36px;height:36px}
 .waves{width:26px;margin-left:6px}
