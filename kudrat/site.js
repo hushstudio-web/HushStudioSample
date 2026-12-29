@@ -232,3 +232,21 @@ if(document.body.classList.contains("page-home")){
  function goToSection(){if(Object.hasOwn(oldLinks,location.hash))location.replace(new URL(oldLinks[location.hash],siteRoot).href)}
  goToSection();window.addEventListener('hashchange',goToSection);
 }
+
+// Field photographs are local and never drawn from a live camera.
+const shotControls=$$('[data-shot]');
+if (shotControls.length) {
+ const photographs={
+  camera:['camera.webp','Trail camera strapped to a tree','A field camera mounted along a forest trail.'],
+  elephant:['elephant.webp','An Asian elephant walking through the undergrowth','An Asian elephant at the forest’s edge in daylight.'],
+  night:['night.jpg','Infrared photograph of an elephant','At night, infrared light reveals an elephant in the dark.']
+ };
+ const photo=$('#scope-photo');
+ for (const button of shotControls) button.onclick=()=>{
+  const [file,alt,caption]=photographs[button.dataset.shot];
+  select(button,shotControls);
+  photo.src=new URL('media/'+file,siteRoot).href;
+  photo.alt=alt;
+  $('#scope-note').textContent=caption;
+ };
+}

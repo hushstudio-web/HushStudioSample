@@ -1,0 +1,344 @@
+/* Kudrat Foundation — shared editorial typography and navigation */
+@font-face{font-family:Newsreader;src:url(media/news-roman.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Newsreader;src:url(media/news-italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+:root{--ink:#152f24;--deep:#122f24;--muted:#374a40;--paper:#fffef9;--tint:#f1f2e9;--canvas:#f9f6ed;--brand:#a53d19;--rust:#b8481e;--lime:#f9e6bb;--rule:#1e302638;--serif:Newsreader,Georgia,serif;--navheight:88px;--g:6.25vw;--space:clamp(68px,7.4vw,132px);--curve:3px}
+body{font-size:1.1rem}
+p{font-size:clamp(1.09rem,1.33vw,1.35rem);line-height:1.54}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.028em}
+h2{font-size:clamp(3rem,4.9vw,5.65rem)}
+h3{font-size:clamp(2rem,3.2vw,4.2rem)}
+em{font-family:var(--serif);font-weight:400;color:var(--brand)}
+h2 em{white-space:normal}
+.tag,.byline,.foundation-by{color:var(--brand);font:600 .875rem/1.35 var(--s);letter-spacing:.125em;text-transform:uppercase;margin:0 0 20px}
+.tag{display:block}
+.textlink{border-bottom:1px solid currentColor;font-weight:600;line-height:1.42;max-width:100%}
+.btn,.btn:not(.support){border-radius:var(--curve);font-weight:600;font-size:1.05rem;min-height:52px;padding:.86em 1.65em;max-width:100%;white-space:normal}
+.btn.dark{background:var(--deep)}
+.btn.dark:hover{background:#285340}
+.btn.primary,.btn.primary:hover{color:var(--ink);background:var(--paper)}
+.btn.primary:hover{background:#f4e6cc}
+#mast,#mast:not(.scrolled):not(.open),html:not([data-contrast]) #mast:not(.scrolled):not(.open),#mast.scrolled,#mast.open{color:var(--ink);background:var(--canvas);box-shadow:none}
+#mast{position:sticky;top:0;border-bottom:1px solid #26291624}
+.navwrap,.scrolled .navwrap{border-bottom:0}
+.navwrap .identity{filter:none}
+.navwrap .identity .logo{width:176px}
+.navwrap .identity.terraedge .logo{width:151px}
+.trulyname{font-family:var(--s);font-weight:600;letter-spacing:-.045em}
+#siteNav{font-size:1.06rem;gap:clamp(22px,2.6vw,54px);font-weight:500}
+#siteNav .ic{width:14px;margin-top:.18em}
+#siteNav>a:after,#siteNav .navgroup>button:after{bottom:8px;background:var(--rust);height:1.5px}
+.drop{background:var(--paper);padding:8px;border-radius:4px;box-shadow:0 14px 40px #192b2426;border:1px solid var(--rule)}
+.drop a{border-radius:2px}
+.access{border-color:var(--rule);width:40px;height:40px}
+.access:hover,.menu:hover{background:#183d2612;border-color:var(--ink)}
+.access .ic{width:22px;height:22px}
+.btn.support{background:var(--rust);color:#fff;font-size:1.04rem;padding:.67em 1.34em;min-height:44px;gap:10px}
+.btn.support:hover{background:#933715}
+.support .ic{stroke-width:1.7}
+.utilities{gap:19px}
+.print{position:relative;isolation:isolate;overflow:hidden;background:var(--canvas)}
+.print:after{content:'';position:absolute;inset:0;background:url(media/fibre.svg);pointer-events:none;mix-blend-mode:multiply;opacity:.59;z-index:2}
+/* Foundation opening spread */
+.opening{background:linear-gradient(175deg,#fbf9f1 0%,#f8f4e7 74%,#ece8d9)}
+.opening-content{display:flex;align-items:center;min-height:min(49.03vw,890px);padding-block:clamp(78px,7.2vw,146px) clamp(103px,9.7vw,183px);position:relative;z-index:3}
+.opening-content>div{width:52%}
+.opening h1,.opening-copy h1{font-size:min(8.1vw,9.9rem);letter-spacing:-.035em;line-height:1.01;margin-left:-.035em;text-wrap:initial}
+.opening h1 em{color:#aa411d;letter-spacing:-.033em}
+.opening p,.opening-copy>p{font-size:clamp(1.18rem,1.51vw,1.59rem);line-height:1.45;max-width:22em;margin-top:1.2em;text-wrap:pretty}
+.opening .actions,.opening-copy .actions{gap:2.15rem;margin-top:clamp(26px,2.65vw,50px)}
+.storyBtn{gap:12px}
+.storyBtn .round{border-color:#163d2bb3;width:36px;height:36px}
+.storyBtn:hover .round{border-color:var(--deep);background:var(--deep);color:white}
+.storyBtn .ic{width:15px;height:15px}
+.landscape{position:absolute;width:100%;height:auto;bottom:0;right:0;display:block;overflow:hidden;z-index:1}
+.workbar{display:grid;grid-template-columns:1fr 1fr;padding-block:clamp(36px,3.3vw,67px);border-bottom:1px solid var(--rule)}
+.workbar a{display:flex;align-items:center;gap:clamp(18px,2vw,38px);justify-content:center;line-height:1.25;padding:8px 10px}
+.workbar a+a{border-left:1px solid var(--rule)}
+.workbar a>span+span{color:var(--muted);font-size:clamp(1rem,1.25vw,1.3rem)}
+.workbar a:hover>span+span{text-decoration:underline;text-underline-offset:5px}
+.barlogo{display:inline-flex;align-items:center;gap:7px;transition:transform .3s var(--ease);flex:none}
+.workbar a:hover .barlogo{transform:translateY(-3px)}
+.forestmark .logo{width:clamp(128px,11.9vw,208px);height:auto}
+.peoplemark .trulyname{font-size:clamp(1.48rem,2.05vw,2.2rem);color:#241a17}
+.peoplemark .glyph{width:clamp(31px,3vw,54px);height:auto}
+.magazine-title{margin-bottom:clamp(35px,3vw,65px)}
+.spread-body{display:grid;grid-template-columns:1.12fr 1fr;gap:7.1vw}
+.essay .plate{display:block;overflow:hidden;position:relative}
+.essay .plate img{width:100%;aspect-ratio:1.52;transition:transform 1.15s var(--ease)}
+.essay .plate:hover img{transform:scale(1.035)}
+.essay:nth-child(2) .plate img{aspect-ratio:1.36}
+.essay>div{padding-top:2rem}
+.essay .byline{text-transform:none;letter-spacing:0;font-size:1.22rem;margin-bottom:.86em}
+.essay h3{font-size:clamp(2.15rem,3vw,4rem);max-width:19ch;margin-bottom:16px}
+.essay p:not(.byline){max-width:46ch;margin-bottom:1.35em}
+.who{background:var(--deep);color:var(--paper)}
+.who .wrap{padding-block:var(--space);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.who h2{max-width:15ch}
+.who p{margin-top:1.4rem;max-width:33rem;color:#f6f2e6}
+.who .tag,.who em,.who figcaption{color:var(--lime)}
+.who .tag{margin-top:0}
+.who img{border-radius:0;aspect-ratio:1.35;height:auto}
+.who figcaption{font-size:.98rem}
+.factband{margin:0 auto;padding-block:3.8vw;border:0;border-bottom:1px solid var(--rule)}
+.factband strong{letter-spacing:-.035em;color:var(--brand)}
+.sectionhead h2{max-width:18ch}
+.journal .sectionhead{align-items:center}
+.journal .sectionhead h2{max-width:none}
+.journal .sectionhead a{align-self:center}
+.article,.article img{border-radius:0}
+.article .meta{color:var(--brand)}
+.article h3{max-width:35ch;letter-spacing:-.028em}
+.invite{background:#f6eadd;padding-block:var(--space)}
+.invite h2{max-width:20ch;margin:auto}
+footer{background:var(--deep);color:#fafaf1}
+footer .identity .logo{width:184px}
+footer .footgrid h2{font-size:1.12rem;font-weight:600;letter-spacing:.01em}
+footer .footgrid{padding:clamp(44px,5.4vw,96px) 0}
+footer .base{line-height:1.65}
+footer .base>div{gap:13px 24px}
+
+/* TerraEdge equipment, activity and field log */
+.forest-intro{background:#112b21;isolation:isolate;position:relative;color:#fffdf5}
+.forest-intro:before{content:'';position:absolute;inset:0;background:url(media/field-cover.webp) center 52%/cover;opacity:.09;filter:grayscale(1);mix-blend-mode:luminosity;z-index:-1}
+.forest-intro>.wrap,.access-intro>.wrap,.page-intro>.wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw}
+.forest-intro>.wrap{grid-template-columns:1fr 1.06fr;padding-block:clamp(64px,5.8vw,119px)}
+.opening-copy h1{font-size:clamp(4.25rem,6.5vw,7.7rem)}
+.opening-copy>p{font-size:clamp(1.125rem,1.42vw,1.5rem);max-width:25em}
+.foundation-by{display:inline-block;margin:0 0 2.5em;font-size:.86rem;letter-spacing:.1em}
+.foundation-by:hover{text-decoration:underline;text-underline-offset:4px}
+.forest-intro .foundation-by,.forest-intro em{color:#efc996}
+.forest-intro p,.forest-intro figcaption{color:#f0f0e7}
+.lens-demo{min-width:0}
+.scope{position:relative}
+.scope img{width:100%;height:clamp(320px,31vw,590px);object-position:50% 46%;border-radius:0}
+.sights,.sights:before{position:absolute;inset:19px;pointer-events:none}
+.sights:before{content:'';inset:0;border:2px solid #fff;mask:conic-gradient(at 24px 24px,#000 0 270deg,#0000 0);mask:linear-gradient(#000,#000) center/100% 100% no-repeat,linear-gradient(#000,#000) center/calc(100% - 44px) 100% no-repeat,linear-gradient(#000,#000) center/100% calc(100% - 44px) no-repeat;mask-composite:subtract}
+.lens-demo figcaption{margin:1rem 0;font-size:1rem}
+.photo-tabs{display:flex;gap:clamp(18px,2.2vw,46px);border-top:1px solid #ffffff5c}
+.photo-tabs button{min-height:48px;color:#eeeadd;padding:10px 0 6px;position:relative;font-weight:500}
+.photo-tabs button[aria-pressed=true]{color:#ffdaab}
+.photo-tabs button[aria-pressed=true]:before{content:'';position:absolute;inset:-1px 0 auto;height:3px;background:currentColor}
+.photo-tabs button:hover{color:white}
+.sectionnav{background:var(--paper)}
+.sectionnav .local:hover{color:var(--brand);text-underline-offset:4px}
+.partners{padding-block:clamp(42px,4.6vw,86px)}
+.partners .tag{margin-bottom:32px}
+.fielddesk{border-radius:5px;background:#123328}
+.deskhead{background:#0e291f}
+.deskhead button{letter-spacing:.01em}
+.reading h3{line-height:1.05}
+.fielddesk .btn.primary{background:#f8ecd4}
+.fielddesk .reading .textlink{color:inherit}
+.field video{object-fit:contain;max-height:unset}
+.fieldgrid{gap:32px 22px}
+.fieldgrid img,.portrait,.companion img,.teamphoto img{border-radius:var(--curve)}
+.presscols .meta{color:var(--brand)}
+/* TrulyAbled */
+.page-trulyabled,.page-trulyabled-app,.page-trulyabled-disability-in-india{--deep:#392235;--tint:#f7f0ea;--ink:#361e2f;--muted:#513d44;--canvas:#fcf6ed;--rule:#44293536}
+.access-intro{background:#f7ece0}
+.access-intro>.wrap{padding-block:clamp(53px,4.4vw,96px)}
+.access-intro h1{font-size:clamp(5rem,8.25vw,9.8rem)}
+.inclusion-photo{position:relative;min-width:0}
+.arch{width:73%;margin-left:auto;border-radius:50% 50% 0 0 / 40% 40% 0 0;overflow:hidden}
+.arch img{aspect-ratio: .83;max-height:none;height:auto;object-position:45% 51%;border-radius:0}
+.braille-frame{position:absolute;left:0;bottom:6%;width:45%;padding:9px;background:#fffcf4;box-shadow:0 11px 20px #34180f21;transform:rotate(-5deg)}
+.braille-frame img{height:auto;width:100%;border-radius:0;aspect-ratio:1.3}
+.inclusion-photo figcaption{position:absolute;left:0;top:20%;color:var(--ink);font-size:.96rem;line-height:1.4;max-width:32%;background:var(--paper);padding:1.05em 1.1em;box-shadow:0 3px 11px #39172c12}
+.inclusion-photo figcaption span{display:block;font-family:system-ui,sans-serif;color:var(--brand);font-size:clamp(1rem,1.4vw,1.8rem);margin-bottom:5px}
+.perspective h2{max-width:23ch;margin:0 auto}
+.perspective .principle{font-style:italic;color:var(--brand);max-width:24ch;margin:2rem auto 0}
+.braillebar .wrap{padding-block:3.3rem}
+.notes article h3,.companion h2{letter-spacing:-.035em}
+.notes h3{line-height:1.1}
+.res{color:var(--ink);padding:1.1rem 0}
+.res:hover{color:var(--brand)}
+/* Page fronts and long-form reading */
+.page-intro{background:var(--canvas);border-bottom:1px solid var(--rule)}
+.page-intro>.wrap{grid-template-columns:1.3fr 1fr;padding-block:clamp(46px,5.2vw,92px);gap:6vw}
+.page-intro h1{font-size:clamp(4.35rem,6.3vw,7.1rem);margin-left:-.03em}
+.page-intro p:not(.tag){margin-top:1.15rem;max-width:29em;font-size:clamp(1.14rem,1.44vw,1.42rem)}
+.page-photo{width:100%;height:clamp(245px,23vw,425px);object-position:center 46%;border-radius:var(--curve)}
+.page-support .page-photo{object-position:center 63%}
+.page-trulyabled-disability-in-india .page-photo{object-position:center 47%}
+.page-team .teamphoto img{height:auto;max-height:none}
+.page-team .bios{margin-top:clamp(42px,4vw,78px)}
+.bios h3,.minor{letter-spacing:-.03em}
+.motto blockquote{color:var(--brand);font-style:italic;letter-spacing:-.025em}
+.motto{padding-block:clamp(48px,6vw,105px)}
+#enquiry,.gift form{padding:clamp(22px,3.1vw,65px);background:var(--tint);align-self:start}
+.gift,.contact{grid-template-columns:1fr 1.26fr;gap:5vw}
+.gift .choices label,.gift .choices button{font-size:1rem}
+.gift .amounts button{font-size:1.12rem}
+#giftout{letter-spacing:-.016em}
+.columns.contact .actions>.textlink,.gift .actions>.textlink{margin-top:0}
+.contact .actions{margin:1.5rem 0 0}
+#formnote:empty,#emailnote:empty,#sharenote:empty{display:none}
+input,select,textarea{font-size:1rem}
+legend{color:var(--ink)}
+dialog{border-radius:6px}
+.storyphoto img{width:100%;height:100%}
+#storytext{min-height:4.7em}
+#accessibility .segments{display:flex;flex-wrap:wrap;max-width:100%}
+.status{color:var(--ink)}
+
+/* Responsive composition */
+@media(min-width:1900px){
+ .opening-content{min-height:49vw}
+ .opening-content>div{margin-left:-4vw}
+}
+@media(max-width:1140px){
+ :root{--navheight:80px;--g:4.75vw}
+ #siteNav{gap:16px;font-size:1rem}
+ .navwrap .identity .logo{width:152px}
+ .navwrap .utilities{gap:10px}
+ .navwrap .btn.support{padding-inline:1.05em}
+ .opening-content{padding-block:72px 112px}
+ .opening-content p{max-width:20em}
+ .forest-intro .actions,.access-intro .actions{gap:20px}
+ .opening-copy h1{font-size:6.45vw}
+ .workbar a{gap:18px}
+ .inclusion-photo figcaption{padding:.8em;max-width:42%}
+}
+@media(max-width:950px){
+ #mast #siteNav{background:var(--deep);color:#fff}
+ #siteNav .drop{color:#fff;background:#ffffff17}
+ .opening-content{padding-block:62px 114px}
+ .opening-content>div{width:51%}
+ .opening h1{font-size:8.25vw}
+ .opening p{font-size:1.15rem;max-width:20em}
+ .opening .actions{gap:22px}
+ .landscape{width:106%;right:-2%;height:auto;bottom:0}
+ .storyBtn .round{width:32px;height:32px}
+ .opening .storyBtn{gap:8px}
+ .workbar a{flex-direction:column;gap:12px;text-align:center}
+ .barlogo{height:32px}
+ .forestmark .logo{width:144px}
+ .peoplemark .trulyname{font-size:1.64rem}
+ .peoplemark .glyph{width:33px}
+ .who .wrap{grid-template-columns:1fr 1fr;gap:36px}
+ .who img{aspect-ratio:.85}
+ .who .actions{gap:18px}
+ .opening-copy>p{font-size:1.08rem}
+ .opening-copy .actions{margin-top:24px}
+ .foundation-by{margin-bottom:2.1em;font-size:.81rem}
+ .forest-intro .actions,.access-intro .actions{gap:12px 20px}
+ .opening-copy .btn,.opening-content .btn{font-size:1rem;padding-inline:1.2em;min-height:49px}
+ .opening-copy .textlink{font-size:1rem}
+ .inclusion-photo figcaption{top:9%;max-width:50%}
+ .inclusion-photo .arch{width:82%}
+ .inclusion-photo .arch img{aspect-ratio:.74;object-position:41% 51%}
+ .photo-tabs{gap:15px;font-size:1rem}
+ .page-intro h1{font-size:7.05vw}
+ .contact,.gift{grid-template-columns:1fr}
+ .gift>div,.gift form,.contact form{width:100%;max-width:none}
+ .factband strong{font-size:1.96rem}
+ .factband span{font-size:.98rem}
+ .page-trulyabled .notes,.page-trulyabled-disability-in-india .notes{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+ :root{--g:5.45vw;--navheight:70px;--space:58px}
+ h2{font-size:clamp(2.5rem,9.7vw,4rem)}
+ h3{font-size:2.06rem}
+ p{font-size:1.09rem}
+ .tag,.byline{margin-bottom:16px}
+ .navwrap .identity .logo{width:132px}
+ .navwrap .identity.terraedge .logo{width:120px}
+ .navwrap .btn.support{font-size:.96rem;padding:.66em 1.07em;min-height:39px}
+ .navwrap .access{width:34px;height:34px}
+ .access .ic{width:20px;height:20px}
+ .navwrap .utilities{gap:8px}
+ .navwrap .trulyname{font-size:1.32rem}
+ .btn,.btn:not(.support){min-height:48px;font-size:1rem;padding:.8em 1.2em}
+ .opening-content{padding:clamp(45px,9vw,72px) 0 0;min-height:0;display:block}
+ .opening-content>div{width:100%}
+ .opening h1{font-size:min(14.9vw,6rem)}
+ .opening p{font-size:clamp(1.09rem,3.5vw,1.25rem);margin-top:1.05rem;max-width:25em}
+ .opening .actions,.opening-copy .actions{gap:14px 23px;margin-top:24px}
+ .opening .storyBtn{font-size:1rem}
+ .opening{display:flex;flex-direction:column}
+ .landscape{position:relative;align-self:flex-end;width:159%;right:0;height:auto;flex:none;order:2;margin-top:0}
+ .workbar{padding-block:25px}
+ .workbar a{align-items:center;gap:6px;padding:4px 3px}
+ .barlogo{gap:4px}
+ .barlogo.forestmark .logo{width:clamp(105px,29vw,153px)}
+ .barlogo.peoplemark .trulyname{font-size:clamp(1.08rem,5.05vw,1.6rem)}
+ .barlogo.peoplemark .glyph{width:clamp(20px,6.5vw,32px)}
+ .workbar a>span+span{font-size:.95rem;max-width:15ch}
+ .spread-body,.who .wrap,.page-intro>.wrap,.forest-intro>.wrap,.access-intro>.wrap{grid-template-columns:100%;gap:34px}
+ .essay>div{padding-top:22px}
+ .essay .plate img,.essay:nth-child(2) .plate img,.who img{aspect-ratio:1.46}
+ .essay h3{font-size:2.3rem}
+ .essay .byline{font-size:1.08rem;margin-bottom:11px}
+ .spread-body{gap:48px}
+ .who h2{max-width:17ch}
+ .factband{padding-block:34px;row-gap:24px}
+ .factband strong{font-size:1.75rem}
+ .factband span{font-size:.98rem}
+ .partners{padding-block:36px}
+ .partners .tag{margin-bottom:24px}
+ .partners>div>div{gap:10px}
+ .access-intro>.wrap,.forest-intro>.wrap,.page-intro>.wrap{padding-block:44px 36px}
+ .opening-copy h1{font-size:clamp(3.1rem,12.7vw,5.7rem)}
+ .opening-copy .foundation-by{margin-bottom:2em}
+ .opening-copy>p,.page-intro p:not(.tag){font-size:1.125rem;margin-top:1rem}
+ .opening-copy .textlink{font-size:1rem}
+ .scope img{height:auto;aspect-ratio:1.3}
+ .access-intro h1{font-size:clamp(3.7rem,15vw,6.6rem)}
+ .inclusion-photo .arch{width:74%}
+ .inclusion-photo .arch img{aspect-ratio:.85}
+ .inclusion-photo figcaption{max-width:46%;font-size:.9rem}
+ .braille-frame{padding:6px}
+ .sectionhead{margin-bottom:2rem}
+ .sectionnav .local{min-height:40px}
+ .page-intro h1{font-size:clamp(3.1rem,12vw,5.7rem)}
+ .page-photo{height:auto;aspect-ratio:1.85}
+ .fieldgrid{gap:25px 12px}
+ .article h3{font-size:1.56rem}
+ .journal .sectionhead h2{max-width:14ch}
+ .gift,.contact{gap:32px}
+ .gift form,#enquiry{padding:26px 18px}
+ .gift .choices label{padding:1rem}
+ .namepair{display:block}
+ .gift .amounts button{font-size:1rem;padding-inline:4px}
+ #storytext{font-size:1.5rem;min-height:5em}
+ footer .footgrid{gap:28px 12px}
+}
+@media(max-width:450px){
+ .navwrap .btn.support{padding-inline:.85em}
+ .navwrap .utilities{gap:5px}
+ .navwrap .logo{max-width:100%}
+ .navwrap .trulyname{font-size:1.18rem}
+ .navwrap .identity .glyph{width:26px;height:auto}
+ .textlink{font-size:1rem}
+ .opening .actions{gap:16px}
+ .storyBtn .round{width:30px;height:30px}
+ .opening .actions .btn{padding-inline:1.1em}
+ .opening .storyBtn{gap:7px}
+ .opening-content p,.opening-copy p{max-width:22em}
+ .reading{padding-inline:17px}
+ .deskhead [role=tablist]{display:grid;grid-template-columns:repeat(4,1fr)}
+ .deskhead button{max-width:100%;padding:13px 3px;font-size:.92rem}
+ .gift form,#enquiry{padding-inline:15px;margin-inline:0;width:100%}
+}
+@media(max-width:365px){
+ .navwrap .identity .logo{width:108px}
+ .navwrap .identity.terraedge .logo{width:97px}
+ .navwrap .trulyname{font-size:1.03rem}
+ .navwrap .identity .glyph{width:22px}
+ .navwrap .btn.support{padding-inline:.66em}
+ .navwrap .utilities{gap:4px}
+ .opening h1{font-size:14.5vw}
+ .opening .actions{gap:13px}
+ .opening .actions .btn{padding-inline:.91em}
+ .opening .storyBtn{font-size:.96rem}
+ .photo-tabs{gap:16px}
+ .workbar .barlogo.peoplemark .trulyname{font-size:1.05rem}
+ .workbar a>span+span{font-size:.88rem}
+}
+html[data-contrast]{--ink:#000;--tint:#f5f5f5;--paper:#fff;--canvas:#fff;--muted:#000;--brand:#712300;--rust:#902906;--deep:#000;--rule:#444}
+html[data-contrast] #mast,html[data-contrast] .opening,html[data-contrast] .access-intro{background:white}
+html[data-contrast] .print:after,html[data-contrast] .forest-intro:before{display:none}
+html[data-contrast] .forest-intro{background:black}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion]) .opening-content,html:not([data-motion]) .opening-copy{animation:arrive .62s var(--ease)}
+}
