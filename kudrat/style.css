@@ -1,12 +1,12 @@
-@font-face{font-family:Caslon;font-style:normal;font-weight:400;src:url(media/caslon.woff) format("woff");font-display:swap}
-@font-face{font-family:Source;font-style:normal;font-weight:400;src:url(media/source-regular.woff) format("woff");font-display:swap}
-@font-face{font-family:Source;font-style:normal;font-weight:500;src:url(media/source-medium.woff) format("woff");font-display:swap}
-@font-face{font-family:Source;font-style:normal;font-weight:600;src:url(media/source-semibold.woff) format("woff");font-display:swap}
-:root{--ink:#142c23;--deep:#10271f;--green:#30593b;--muted:#4d6056;--paper:#f9faf5;--tint:#edf1e7;--lime:#f6e4c5;--rule:rgba(19,49,36,.20);--g:6vw;--space:clamp(72px,8vw,150px);--serif:Caslon,Georgia,serif;--navheight:96px;--ease:cubic-bezier(.24,.63,.27,1)}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-style:normal;src:url(media/alegreyasans700.woff) format("woff");font-display:swap}
+@font-face{font-family:Mukta;font-weight:400;font-style:normal;src:url(media/mukta400.woff) format("woff");font-display:swap}
+@font-face{font-family:Mukta;font-weight:500;font-style:normal;src:url(media/mukta500.woff) format("woff");font-display:swap}
+@font-face{font-family:Mukta;font-weight:600;font-style:normal;src:url(media/mukta600.woff) format("woff");font-display:swap}
+:root{--ink:#142c23;--deep:#10271f;--green:#30593b;--muted:#4d6056;--paper:#f9faf5;--tint:#edf1e7;--lime:#f6e4c5;--rule:rgba(19,49,36,.20);--g:6vw;--space:clamp(72px,8vw,150px);--display:"Alegreya Sans","Trebuchet MS",Arial,sans-serif;--s:Mukta,Arial,sans-serif;--navheight:96px;--ease:cubic-bezier(.24,.63,.27,1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--navheight);background:var(--paper)}
 body,h1,h2,h3,p,figure,fieldset,legend{margin:0;padding:0;border:0}
-body{color:var(--ink);font:400 1rem/1.55 Source,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{color:var(--ink);font:400 1rem/1.55 var(--s);-webkit-font-smoothing:antialiased}
 a,button{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button,input,select,textarea{font:inherit}
 button{border:0;padding:0;background:none;display:inline-flex;justify-content:center;align-items:center;gap:.5em}
@@ -16,7 +16,7 @@ a,button,input,select,summary,textarea{transition:opacity .25s,color .25s,backgr
 [hidden]{display:none!important}
 .skip{position:fixed;top:-100px;left:5%;background:white;color:#121c12;z-index:100;padding:14px 22px;border-radius:16px}
 .skip:focus{top:12px}
-h1,h2,h3{font:400 clamp(3.3rem,5.35vw,6rem)/.99 var(--serif);letter-spacing:-.017em;text-wrap:balance}
+h1,h2,h3{font:700 clamp(3.3rem,5.35vw,6rem)/.99 var(--display);letter-spacing:-.017em;text-wrap:balance}
 h3{font-size:clamp(2.1rem,3.2vw,4rem);letter-spacing:-.012em;line-height:1.04}
 
 p{font-size:clamp(1.04rem,1.21vw,1.25rem);color:var(--muted);line-height:1.58;text-wrap:pretty}
@@ -24,7 +24,7 @@ p{font-size:clamp(1.04rem,1.21vw,1.25rem);color:var(--muted);line-height:1.58;te
 .wrap{width:min(calc(100% - var(--g)*2),1540px);margin-inline:auto}
 .pad{padding-block:var(--space)}
 .tint{background:var(--tint)}
-.tag,.smallcap,.parent{font:600 .8125rem/1.5 Source,Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.tag,.smallcap,.parent{font:600 .8125rem/1.5 var(--s);letter-spacing:.01em;display:flex;align-items:center;gap:14px;margin-bottom:26px}
 .btn,.round{display:inline-flex;align-items:center;justify-content:center;border-radius:100px;flex:none;gap:.62em}
 .btn{min-height:54px;padding:.85em 1.7em;font-size:1rem;font-weight:600;line-height:1.25;text-align:center;letter-spacing:-.02em}
 .round{border:1px solid #ffffff80;width:44px;height:44px}
@@ -126,7 +126,7 @@ a.textlink:hover,.textlink:hover,.feature:hover .textlink{opacity:.76}
 footer{background:var(--deep);color:white}
 .footgrid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:36px;padding:6vw 0}
 .footgrid p{font-size:1rem;max-width:17em;margin:1.5rem 0;color:#d8e1d6}
-.footgrid h2{font-family:Source,Arial,sans-serif;font-size:1rem;color:var(--lime);letter-spacing:0;font-weight:600;margin:0 0 1.4em;line-height:1.5}
+.footgrid h2{font-family:var(--s);font-size:1rem;color:var(--lime);letter-spacing:0;font-weight:600;margin:0 0 1.4em;line-height:1.5}
 .footgrid a:not(.identity){display:block;width:fit-content;padding:.25rem 0}
 footer a:hover,footer button:hover{color:var(--lime);text-decoration:underline}
 .footmail{text-decoration:underline;text-underline-offset:4px}
@@ -186,13 +186,13 @@ dialog::backdrop{background:rgba(4,19,15,.72);backdrop-filter:blur(7px)}
 .credits a{text-decoration:underline}
 .story{padding:0;width:min(900px,92vw);background:var(--deep);color:white}
 .story .modhead{position:absolute;z-index:3;top:0;left:0;right:0;padding:22px 28px;background:linear-gradient(#081e19c2,transparent)}
-.story .modhead h2{font-size:1.15rem;font-family:Source,sans-serif;letter-spacing:0}
+.story .modhead h2{font-size:1.15rem;font-family:var(--s);letter-spacing:0}
 .story .round{border-color:#fff9}
 .story .round:hover{background:#ffffff25}
 .storyphoto{overflow:hidden;aspect-ratio:2.05}
 .storyphoto img{height:100%;width:100%}
 .storypanel{padding:26px 30px}
-.storypanel p{font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;color:white;min-height:2.4em}
+.storypanel p{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;color:white;min-height:2.4em}
 .storyctrl{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px}
 .storyctrl button{font-size:1rem;font-weight:500;min-height:40px}
 .storyctrl button[disabled]{cursor:default;opacity:.55}
