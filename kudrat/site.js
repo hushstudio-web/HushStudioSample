@@ -50,7 +50,7 @@ syncPrefs(false);
 const story=$('#story');
 const frames=[
  ['valley.jpg','Morning mist between forested hills','In a forest, a trail can stretch far beyond a mobile signal. A ranger still needs to know what passes through.'],
- ['camera.webp','A field camera on a tree trunk','TerraEdge cameras recognise movement on the device. When there’s coverage, the team can receive a photo and a location.'],
+ ['camera.webp','A field camera on a tree trunk','TerraEdge cameras can identify wildlife, people and vehicles offline. When a signal is available, the team can receive a photograph and the location of the sighting.'],
  ['briefing.webp','Forest staff discussing field equipment','Forest staff show us what makes an alert useful. That same habit of listening guides our work on accessibility.'],
  ['braille.jpg','A reader working with a Braille display','Through TrulyAbled, people with disabilities help shape tools for the tasks they choose. A good design starts with their experience.'],
  ['park.webp','A wheelchair user beside a lake in the shade of a tree','Kudrat Foundation brings both efforts together. We want technology to work wherever people need it.']
@@ -129,8 +129,8 @@ if(form){
  $('#copy').onclick=async()=>{
   if(!form.reportValidity())return;
   const {title,body}=compose(),text=title+'\n\n'+body;
-  try{await navigator.clipboard.writeText(text);$('#formnote').textContent='Copied. Paste into an email to info@kudrat.foundation.'}
-  catch{$('#formnote').textContent='Copy this message to info@kudrat.foundation\n\n'+text}
+  try{await navigator.clipboard.writeText(text);$('#formnote').textContent='Message copied. Paste it into an email to info@kudrat.foundation.'}
+  catch{$('#formnote').textContent='Copy the message below and email it to info@kudrat.foundation.\n\n'+text}
  };
 }
 
@@ -153,7 +153,7 @@ if($('.fielddesk')){
  function markSighting(state){
   mark.setAttribute('aria-pressed',state);
   mark.firstElementChild.textContent=state?'★':'☆';
-  mark.lastElementChild.textContent=state?'Key sighting · Unmark':'Mark as key sighting';
+  mark.lastElementChild.textContent=state?'Key sighting · Unmark':'Mark as a key sighting';
   $('#view1 tbody tr:first-child th').textContent=state?'Sunday ★':'Sunday';
  }
  try{markSighting(localStorage.getItem('terraedge-sample')==='yes')}catch{}
@@ -181,13 +181,13 @@ if($('.fielddesk')){
 }
 if($('#gift')){
  const buttons=$$('[data-amount]'),custom=$('#custom'),causes=$$('[name=cause]');
- const notes=['The foundation can use your gift where the need is greatest across both projects.','Support AI cameras and fieldwork with forest protection teams.','Help develop personal assistive tools with people with disabilities and their families.'];
+ const notes=['Kudrat can use your donation for either project, depending on where it will help most.','Support AI cameras and fieldwork with forest protection teams.','Help develop personal assistive tools with people with disabilities and their families.'];
  function giftPreview(){
   const cause=causes.find(c=>c.checked);
   const amount=Number(custom.value||buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.amount);
   $('#giftcontext').textContent=notes[causes.indexOf(cause)];
   let valid=Number.isSafeInteger(amount)&&amount>0;
-  $('#giftout').textContent=valid?'₹'+amount.toLocaleString('en-IN')+' for '+cause.value:'Select a preset or enter a whole rupee amount.';
+  $('#giftout').textContent=valid?'₹'+amount.toLocaleString('en-IN')+' for '+cause.value:'Choose an amount or enter a whole number of rupees.';
   $('#gift a').hidden=!valid;
  }
  buttons.forEach(b=>b.onclick=()=>{select(b,buttons);custom.value='';giftPreview()});
@@ -237,9 +237,9 @@ if(document.body.classList.contains("page-home")){
 const shotControls=$$('[data-shot]');
 if (shotControls.length) {
  const photographs={
-  camera:['camera.webp','Trail camera strapped to a tree','A field camera mounted along a forest trail.'],
-  elephant:['elephant.webp','An Asian elephant walking through the undergrowth','An Asian elephant at the forest’s edge in daylight.'],
-  night:['night.jpg','Infrared photograph of an elephant','At night, infrared light reveals an elephant in the dark.']
+  camera:['camera.webp','Trail camera strapped to a tree','A field camera watches over a forest trail.'],
+  elephant:['elephant.webp','An Asian elephant walking through the undergrowth','An Asian elephant walks along the edge of the forest.'],
+  night:['night.jpg','Infrared photograph of an elephant','Infrared light reveals an elephant after dark.']
  };
  const photo=$('#scope-photo');
  for (const button of shotControls) button.onclick=()=>{
