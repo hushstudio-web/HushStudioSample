@@ -2,7 +2,7 @@
 :root{--paper:#fcfbf7;--tint:#f2f1eb;--deep:#112a23;--ink:#142b23;--muted:#42564d;--lime:#ffeccf;--gold:#eeb475;--rule:#153c2d38;--brand:#94401f;--space:clamp(68px,7.4vw,130px)}
 body{font-size:1.0625rem}
 main a,main p{overflow-wrap:anywhere}
-h1,h2,h3{letter-spacing:-.017em;font-weight:700;font-kerning:normal;font-variant-ligatures:common-ligatures;line-height:1.03}
+h1,h2,h3{letter-spacing:normal;font-weight:700;font-kerning:normal;line-height:1.03}
 h3{line-height:1.1}
 h2{font-size:clamp(3.15rem,5vw,5.9rem)}
 p,.meta{letter-spacing:.002em}
@@ -11,7 +11,7 @@ b,button,summary,.res{letter-spacing:0}
 .tag,.parent,.smallcap{letter-spacing:.01em;font-weight:600;font-size:.875rem;line-height:1.4}
 .tag{color:var(--brand)}
 .banner .tag{color:var(--lime)}
-.btn,.segments,.segments button,.feature>div,.portrait,figure img,.article img,.drop,.drop a,.family .thumb,dialog{border-radius:4px}
+.btn,.segments,.segments button,.feature>div,.portrait,figure img,.drop,.drop a,.family .thumb,dialog{border-radius:4px}
 .btn{letter-spacing:0;font-weight:600;font-size:1.0625rem;min-height:53px;line-height:1.32}
 .btn.primary,.btn.support{background:var(--paper);color:var(--ink)}
 .btn.primary:hover,.btn.support:hover{background:var(--lime)}
@@ -28,7 +28,7 @@ b,button,summary,.res{letter-spacing:0}
 .hero.home .picture img{object-position:53% 50%;filter:saturate(.99) contrast(1.05)}
 .hero.home .picture:after{background:linear-gradient(180deg,#101a17a8 0,#1f231a28 22%,#171f1605 37%,#111c1710 54%,#13201972 77%,#081814ec 100%),linear-gradient(90deg,#0d1a16c9 0,#152115ac 31%,#101d160e 73%)}
 .hero .intro{padding-block:clamp(52px,7.8vh,136px) clamp(64px,9.2vh,144px)}
-.hero .intro h1{font-size:clamp(5rem,min(8.85vw,14.2vh),10.5rem);line-height:.97;letter-spacing:-.012em;margin-left:-.033em;margin-bottom:.24em;color:#fffdf8}
+.hero .intro h1{font-size:clamp(5rem,min(8.85vw,14.2vh),10.5rem);line-height:.97;letter-spacing:normal;margin-left:-.033em;margin-bottom:.24em;color:#fffdf8}
 .hero.terraedge .intro h1,.hero.trulyabled .intro h1{font-size:clamp(4.65rem,min(7.9vw,12.6vh),9.7rem);line-height:.99}
 .hero .intro p{color:#fffdf9;font-size:clamp(1.16rem,1.48vw,1.42rem);max-width:26em;letter-spacing:.004em;line-height:1.43}
 .hero .intro .actions{margin-top:1.9rem}
@@ -44,8 +44,7 @@ b,button,summary,.res{letter-spacing:0}
 .sectionhead p{max-width:43%}
 .minor{font-size:2.5rem;margin-top:.95em}
 .feature h3{font-size:clamp(2.6rem,3.9vw,5rem)}
-.article h3{font-size:clamp(1.85rem,2.6vw,3.1rem)}
-.article .meta,figcaption,.meta{font-size:1rem;line-height:1.45}
+figcaption,.meta{font-size:1rem;line-height:1.45}
 .invite{background:#f1e8d9}
 .invite p{color:var(--muted)}
 .footgrid h2,.footgrid p{font-size:1.06rem}
@@ -188,7 +187,7 @@ html[data-contrast] .invite{background:#fff}
  .btn.support{min-height:38px;padding:.6em 1em;font-size:.96rem}
  .hero.home .picture:after{background:linear-gradient(180deg,#19180f99 0%,#30302222 19%,#201d1b44 45%,#06170795 78%,#071612e8),linear-gradient(90deg,#101c15ac,#131d1360 69%,transparent)}
  .hero.home .picture img{object-position:55% 55%}
- .hero .intro h1{font-size:14.05vw;line-height:.99;letter-spacing:-.012em;margin-bottom:.38em}
+ .hero .intro h1{font-size:14.05vw;line-height:.99;letter-spacing:normal;margin-bottom:.38em}
  .hero.terraedge .intro h1{font-size:12vw}
  .hero.trulyabled .intro h1{font-size:13.6vw}
  .hero .intro p,.hero.terraedge .intro p,.hero.trulyabled .intro p{font-size:1.085rem;max-width:28rem}
@@ -203,9 +202,7 @@ html[data-contrast] .invite{background:#fff}
  .sectionhead p{max-width:none}
  h2{font-size:clamp(2.7rem,10vw,4.28rem)}
  .banner h1{font-size:clamp(3.2rem,12.6vw,5.45rem)}
- .article h3{font-size:1.53rem}
- .article .meta,figcaption,.meta{font-size:.94rem}
- .journal .sectionhead{flex-wrap:wrap}
+ figcaption,.meta{font-size:.94rem}
  .factband{grid-template-columns:repeat(2,1fr);row-gap:26px;padding-block:2rem}
  .factband div,.factband div:first-child{padding-inline:0 12px;border:none}
  .factband strong{font-size:1.85rem}
@@ -268,7 +265,6 @@ html[data-contrast] .invite{background:#fff}
  .namepair{display:block}
  .braillebar>.wrap{display:flex;flex-direction:column}
 }
-
 /* Improve contrast over the lighter parts of the photographs. */
 html:not([data-contrast]) #mast:not(.scrolled):not(.open){background:linear-gradient(180deg,rgba(9,19,16,.23),transparent)}
 .hero.home .picture:after{background:linear-gradient(180deg,#101a17c4 0,#1f231a24 22%,#171f1605 37%,#111c170d 54%,#13201958 76%,#081814f0 100%),linear-gradient(90deg,#0d1a16cc 0,#152115a6 35%,#101d1666 51%,transparent 72%)}
