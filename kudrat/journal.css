@@ -74,8 +74,10 @@ h3{font-size:clamp(1.95rem,2.85vw,3.7rem)}
 .who .tag{margin-top:0}
 .who img{border-radius:0;aspect-ratio:1.35;height:auto}
 .who figcaption{font-size:.98rem}
-.factband{margin:0 auto;padding-block:3.8vw;border:0;border-bottom:1px solid var(--rule)}
-.factband strong{letter-spacing:-.018em;color:var(--brand)}
+.factband{margin:0 auto;padding-block:3.8vw;border:0;border-bottom:1px solid var(--rule);grid-template-columns:1fr 1.49fr 1fr 1.25fr;container:figures / inline-size}
+.factband strong{font-size:clamp(2.15rem,3.75vw,4.35rem);letter-spacing:normal;word-spacing:.05em;color:var(--brand)}
+.factband span{font-size:1.125rem;text-wrap:balance}
+@media(min-width:721px){.factband strong{white-space:nowrap}}
 .sectionhead h2{max-width:18ch}
 .journal .sectionhead{align-items:center}
 .journal .sectionhead h2{max-width:none}
@@ -229,8 +231,8 @@ dialog{border-radius:6px}
  .page-intro h1{font-size:7.05vw}
  .contact,.gift{grid-template-columns:1fr}
  .gift>div,.gift form,.contact form{width:100%;max-width:none}
- .factband strong{font-size:1.96rem}
- .factband span{font-size:.98rem}
+ .factband strong{font-size:clamp(1.8rem,4.25vw,2.15rem)}
+ .factband span{font-size:1.05rem}
  .page-trulyabled .notes,.page-trulyabled-disability-in-india .notes{grid-template-columns:1fr}
 }
 @media(max-width:720px){
@@ -269,9 +271,10 @@ dialog{border-radius:6px}
  .essay .byline{font-size:1.08rem;margin-bottom:11px}
  .spread-body{gap:48px}
  .who h2{max-width:17ch}
- .factband{padding-block:34px;row-gap:24px}
- .factband strong{font-size:1.75rem}
- .factband span{font-size:.98rem}
+ .factband{padding-block:34px;row-gap:24px;grid-template-columns:1fr 1.23fr}
+ .factband div:nth-child(even){padding-right:0}
+ .factband strong{font-size:clamp(1.75rem,9vw,2rem)}
+ .factband span{font-size:1.05rem}
  .partners{padding-block:36px}
  .partners .tag{margin-bottom:24px}
  .partners>div>div{gap:10px}
@@ -339,4 +342,8 @@ html[data-contrast] .print:after,html[data-contrast] .forest-intro:before{displa
 html[data-contrast] .forest-intro{background:black}
 @media(prefers-reduced-motion:no-preference){
  html:not([data-motion]) .opening-content,html:not([data-motion]) .opening-copy{animation:arrive .62s var(--ease)}
+}
+
+@container figures (width < 16.8rem){
+ .factband>div{grid-column:1/-1;padding:0}
 }
