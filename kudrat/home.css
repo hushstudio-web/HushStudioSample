@@ -1,0 +1,144 @@
+/* Kudrat's opening spread. The two photographs share a single dark centre. */
+.mission{
+  --canvas-green:#0b251c;
+  position:relative;isolation:isolate;overflow:hidden;
+  background:var(--canvas-green);color:#fffdf4;
+}
+.mission-photos,.mission-photo,.mission-photos::after,.mission-photo img{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+.mission-photos{z-index:-1;max-width:2380px;margin:0 auto}
+.mission-photo{overflow:hidden}
+.mission-photo img{object-fit:cover}
+.reserve{
+  width:56%;
+  mask-image:linear-gradient(90deg,#000 37%,#000b 59%,transparent 92%);
+}
+.reserve img{object-position:28% 38%;transform-origin:28% 40%;filter:saturate(1.05) brightness(1.12)}
+.lakeside{
+  width:50%;left:auto;
+  mask-image:linear-gradient(90deg,transparent 3%,#0003 26%,#000 58%);
+}
+.lakeside img{object-position:33% 61%;transform-origin:50% 50%;scale:-1 1}
+.mission-photos::after{
+  content:"";
+  background:linear-gradient(90deg,transparent 20%,#051e16a8 38%,#081f17b8 51%,#061c13a8 63%,transparent 82%),
+             linear-gradient(0deg,#05160fd9 2%,#071f168c 16%,transparent 38%);
+}
+.mission-inner{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  min-height:clamp(560px,min(73svh,48vw),855px);
+  padding-block:clamp(66px,6.2vw,120px) clamp(85px,8vw,156px);
+}
+.mission-copy{position:relative;text-align:center;width:min(44vw,51rem)}
+.mission-copy h1{
+  font-size:min(7.3vw,8.65rem);line-height:.96;letter-spacing:-.043em;
+  color:inherit;text-shadow:0 2px 26px #00170e61;
+}
+.mission-copy h1 span{display:block}
+.mission-copy p{
+  margin:clamp(20px,1.7vw,34px) auto 0;max-width:min(34vw,23em);color:#fffdf8;
+  font-size:clamp(1.15rem,1.54vw,1.6rem);line-height:1.45;text-wrap:balance;
+  text-shadow:0 1px 7px #00150dcc;
+}
+.mission-copy .actions{justify-content:center;gap:16px clamp(20px,2.2vw,44px);margin-top:clamp(24px,2.3vw,42px)}
+.mission .btn.sun{padding-inline:1.63em}
+.mission .watch span{position:relative;border-color:#fffcf2ca}
+.mission :focus-visible{outline:3px solid #fff;outline-offset:5px;box-shadow:0 0 0 7px #0b281ebf}
+.mission-links{position:absolute;inset:auto 0 clamp(64px,5.65vw,114px);pointer-events:none;display:flex;justify-content:space-between}
+.mission-links a{
+  display:flex;flex-direction:column;gap:.26rem;
+  pointer-events:auto;max-width:27%;color:#fffdf6;
+  text-shadow:0 1px 10px #02180e,0 1px 3px #04150f88;
+}
+.mission-links a:last-child{text-align:right}
+.mission-links strong{font:400 clamp(1.85rem,2.7vw,3.4rem)/1.02 var(--display);letter-spacing:-.022em}
+.mission-links span{font-size:clamp(1rem,1.22vw,1.35rem);font-weight:500;line-height:1.22}
+.mission-links a:is(:focus-visible,:hover){color:var(--mango)}
+html[data-contrast] .mission{--canvas-green:black;color:white}
+html[data-contrast] .mission-photos{filter:brightness(.59)}
+@media(min-width:2381px){
+ .mission-photos{mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+}
+@media(max-width:1140px){
+ .mission-inner{min-height:clamp(510px,54vw,594px)}
+ .mission-copy{width:46vw}
+ .mission-copy p{max-width:37vw;font-size:1.12rem}
+ .mission .btn.sun{padding-inline:1.2em}
+ .mission .watch{gap:9px}
+ .mission .watch span{width:36px}
+ .mission-copy .actions{gap:1.15rem}
+ .reserve img{object-position:27% 46%}
+}
+@media(min-width:761px) and (max-width:1140px){
+ .mission-inner{flex-direction:column;padding-block:64px 52px;gap:1.55rem}
+ .mission-copy{margin-block:auto}
+ .mission-links{position:static;width:100%}
+}
+@media(min-width:761px) and (max-width:950px){
+ .mission-inner{min-height:500px;padding-top:55px}
+ .mission-copy{width:49vw}
+ .mission-copy p{max-width:39vw}
+ .mission .btn.sun{font-size:1rem;min-height:48px}
+ .lakeside img{object-position:35% 61%}
+ .mission-photos::after{background:linear-gradient(90deg,transparent 15%,#071c15cc 37%,#071c15cc 63%,transparent 88%),linear-gradient(transparent 58%,#041910e6)}
+}
+@media(max-width:760px){
+ .mission{--photos:clamp(255px,74vw,407px)}
+ .mission-inner{display:flex;flex-direction:column;padding:0 0 58px;min-height:0}
+ .mission-photos{height:var(--photos)}
+ .mission-copy{width:100%;padding-top:1.5rem}
+ .mission-copy h1{font-size:min(10.15vw,4.2rem);line-height:1.05;letter-spacing:-.035em}
+ .mission-copy h1 span{display:inline}
+ .mission-copy p{max-width:29em;margin-top:1rem;font-size:1.12rem;line-height:1.45;text-wrap:pretty}
+ .mission-copy .actions{margin-top:1.4rem;gap:1rem 5vw}
+ .mission .btn.sun{font-size:1rem;min-height:48px;padding-inline:1.2em}
+ .mission .watch{font-size:1rem}
+ .mission-links{position:relative;order:-1;inset:auto;width:100%;height:var(--photos);align-items:flex-end;padding:0 0 1.17rem;gap:1rem}
+ .mission-links a,.mission-links a:last-child{max-width:49%;width:fit-content;gap:.25rem}
+ .mission-links strong{font-size:clamp(1.38rem,6.3vw,2.28rem)}
+ .mission-links span{font-size:clamp(.91rem,3.72vw,1.14rem)}
+ .reserve{width:65%;mask-image:linear-gradient(90deg,#000 63%,transparent 99%)}
+ .reserve img{object-position:21% 44%}
+ .lakeside{width:60%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+ .lakeside img{object-position:34% 96%}
+ .mission-photos::after{
+  background:linear-gradient(0deg,var(--canvas-green) 0%,#061f17cc 15%,#061f1733 36%,transparent 53%),
+  linear-gradient(90deg,transparent 40%,#051d1559 51%,transparent 63%);
+ }
+}
+@media(max-width:380px){
+ .mission-copy .actions{column-gap:3.5vw}
+ .mission .btn.sun{padding-inline:1em}
+ .mission .watch{gap:6px}
+ .mission .watch span{width:32px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion]) .mission-copy h1{animation:lift .63s var(--ease) both}
+ html:not([data-motion]) .mission-copy p{animation:lift .62s .08s var(--ease) both}
+ html:not([data-motion]) .mission-copy .actions{animation:lift .58s .16s var(--ease) both}
+ html:not([data-motion]) .mission-links a{animation:lift .65s .24s var(--ease) both}
+ html:not([data-motion]) .mission-photo img{animation:pan 3.6s var(--ease) both}
+ html:not([data-motion]) .mission-photo{transition:scale 1.1s var(--ease)}
+ html:not([data-motion]) .mission:has(.mission-links a:first-child:is(:hover,:focus-visible)) .reserve,
+ html:not([data-motion]) .mission:has(.mission-links a:last-child:is(:hover,:focus-visible)) .lakeside{scale:1.045}
+}
+
+/* The photo essays follow the two programmes, after both have been introduced. */
+#stories .scene-wild img,#stories .scene-access img{
+  scale:1 1;object-position:50% 52%;filter:none;
+}
+#stories .scene-wild{background:#0b281f}
+#stories .reel .mini-wild{scale:1 1;object-position:50% 55%!important}
+#stories .reel .mini-access{object-position:50% 50%!important}
+@media(min-width:761px){
+ #stories .campaign-inner{min-height:clamp(445px,36vw,660px);padding-block:clamp(60px,5.1vw,110px)}
+ #stories .campaign-copy h2{font-size:min(5.2vw,6rem)}
+ #stories .campaign-copy p{max-width:min(38vw,23em)}
+ #stories .scene img{width:61%;inset:0 0 0 auto;mask-image:linear-gradient(90deg,transparent,#000 36%)}
+ #stories .reel{bottom:3.5vw}
+}
+@media(max-width:760px){
+ #stories .campaign-copy h2{font-size:min(12vw,4.35rem)}
+ #stories .campaign-inner{padding-bottom:37px}
+}

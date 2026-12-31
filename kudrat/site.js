@@ -49,11 +49,11 @@ $('#reset').onclick=()=>{Object.assign(prefs,defaults);syncPrefs(true)};
 syncPrefs(false);
 const story=$('#story');
 const frames=[
- ['valley.jpg','Morning mist between forested hills','In a forest, a trail can stretch far beyond a mobile signal. A ranger still needs to know what passes through.'],
- ['camera.webp','A field camera on a tree trunk','TerraEdge cameras recognise movement on the device. When there’s coverage, the team can receive a photo and a location.'],
- ['briefing.webp','Forest staff discussing field equipment','Forest staff show us what makes an alert useful. That same habit of listening guides our work on accessibility.'],
- ['braille.jpg','A reader working with a Braille display','Through TrulyAbled, people with disabilities help shape tools for the tasks they choose. A good design starts with their experience.'],
- ['park.webp','A wheelchair user beside a lake in the shade of a tree','Kudrat Foundation brings both efforts together. We want technology to work wherever people need it.']
+ ['similipal.webp','A camera workshop outside the Similipal North office in Jashipur','Outside the forest office in Jashipur, Odisha, a group of staff gather around a camera small enough to hold in one hand.'],
+ ['briefing.webp','Forest staff at a briefing beside a trail','On the trail, the next decision is where to put the camera. The people who patrol this stretch know which paths animals use.'],
+ ['camera.webp','A TerraEdge camera strapped to a tree','The camera can recognise an animal without a mobile signal. When it has coverage, it can send the team a picture and a location.'],
+ ['using-phone.jpg','Someone using a mobile phone','A different question comes up at home. How do you find something that reads a printed letter aloud if you don’t know what the tool is called?'],
+ ['braille.jpg','A reader at a keyboard with a refreshable Braille display','In TrulyAbled you can describe the task in Hindi or English, listen to an explanation and decide which tool you’d like to try.']
 ];
 let index=0,timer,playing=false;
 function showFrame(i){
@@ -237,7 +237,7 @@ if(document.body.classList.contains("page-home")){
 const shotControls=$$('[data-shot]');
 if (shotControls.length) {
  const photographs={
-  camera:['camera.webp','Trail camera strapped to a tree','A field camera mounted along a forest trail.'],
+  camera:['camera.webp','Trail camera strapped to a tree','A field camera on a forest trail.'],
   elephant:['elephant.webp','An Asian elephant walking through the undergrowth','An Asian elephant at the forest’s edge in daylight.'],
   night:['night.jpg','Infrared photograph of an elephant','At night, infrared light reveals an elephant in the dark.']
  };
